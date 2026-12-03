@@ -1,0 +1,40 @@
+name: Build Windows desktop app
+on:
+  push:
+    branches: [main]
+    paths: ['www/**', 'desktop/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Copy the book into the desktop app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force desktop/app | Out-Null
+          Copy-Item -Recurse -Force www/* desktop/app/
+          if (Test-Path desktop/app/math10) { Remove-Item -Recurse -Force desktop/app/math10 }
+          Copy-Item desktop/build/icon.png desktop/app/icon.png
+      - name: Build installer and portable exe
+        working-directory: desktop
+        run: |
+          npm install --no-audit --no-fund
+          npm run dist
+      - name: Publish to the "desktop" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop
+          name: نسخة الحاسوب (ويندوز)
+          body: |
+            - digital-skills-10-nsis.exe : برنامج تثبيت (ينشئ اختصارًا على سطح المكتب)
+            - digital-skills-10-portable.exe : نسخة تعمل مباشرة دون تثبيت
+          files: |
+            desktop/dist/digital-skills-10-nsis.exe
+            desktop/dist/digital-skills-10-portable.exe
+          make_latest: false
