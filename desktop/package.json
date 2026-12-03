@@ -6,16 +6,40 @@
   "author": "فريق التأليف — مركز المناهج",
   "main": "main.js",
   "private": true,
-  "scripts": { "dist": "electron-builder --win nsis portable --x64 --publish never" },
-  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "scripts": {
+    "dist": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
   "build": {
     "appId": "com.nexera.digitalskills10",
     "productName": "المهارات الرقمية 10",
-    "artifactName": "digital-skills-10-${target}.${ext}",
-    "files": ["main.js", "app/**/*"],
-    "directories": { "output": "dist", "buildResources": "build" },
-    "win": { "icon": "build/icon.png", "target": ["nsis", "portable"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "المهارات الرقمية 10" },
-    "portable": { "artifactName": "digital-skills-10-portable.exe" }
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "المهارات الرقمية 10",
+      "artifactName": "digital-skills-10-nsis.exe"
+    },
+    "portable": {
+      "artifactName": "digital-skills-10-portable.exe"
+    }
   }
 }
