@@ -205,7 +205,7 @@ body.single #nav{padding-bottom:env(safe-area-inset-bottom,0px);height:calc(60px
 <body>
 <div id="bg"></div>
 <div id="bar">
- <div class="ttl">الفيزياء ١٠ — الكتاب التفاعلي · مختبرات 2D ونماذج 3D</div>
+ <div class="ttl">الفيزياء ١٠ — الكتاب التفاعلي</div>
  <button class="tb" id="bToc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">الفهرس والإجابات</span></button>
  <button class="tb ans" id="bAns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 13l5 5L20 7"/></svg><span class="lbl">كل الإجابات</span></button>
  <button class="tb" id="bFull"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">ملء الشاشة</span></button>
@@ -219,7 +219,7 @@ body.single #nav{padding-bottom:env(safe-area-inset-bottom,0px);height:calc(60px
  <button class="nb" id="bNext" aria-label="التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
  <button class="pgb" id="bPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 13l5 5L20 7"/></svg><span>إظهار إجابات الصفحة</span></button>
 </div>
-<div id="hint">المس «▶ مختبر» أو «🧊 نموذج ثلاثي الأبعاد» أعلى الصفحة لتفتح المحاكاة · اسحب الورقة لتقليب الصفحات · كبّر بإصبعين</div>
+<div id="hint">المس الشكل أو النشاط الذي عليه «▶ محاكاة تفاعلية» أو «🧊 نموذج ثلاثي الأبعاد» · اسحب الورقة لتقليب الصفحات · كبّر بإصبعين</div>
 <div id="scrim"></div>
 <div class="drawer" id="drawer">
  <h3>الفهرس والنماذج</h3>
@@ -257,37 +257,68 @@ const NOTE=(x,y,w,lines,fs=22)=>({k:'n',x,y,w,lines,fs,pad:16});
 const EL=(cx,cy,rx,ry=27)=>({k:'e',cx,cy,rx,ry});
 const DATA={};
 const HOTSPOTS={
- 11:[{id:'lab-vernier',lab:'vernier',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 7',title:'القياس بالورنية والميكروميتر',label:'▶ مختبر: القياس بالورنية والميكروميتر'}],
- 15:[{id:'lab-units',lab:'units',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 11',title:'تحويل الوحدات وتحليل الأبعاد',label:'▶ مختبر: تحويل الوحدات وتحليل الأبعاد'}],
- 22:[{id:'lab-vector-graphical',lab:'vector-graphical',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 18',title:'جمع المتجهات بيانياً',label:'▶ مختبر: جمع المتجهات بيانياً'}],
- 25:[{id:'lab-vector-arithmetic',lab:'vector-arithmetic',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 21',title:'جمع المتجهات حسابياً',label:'▶ مختبر: جمع المتجهات حسابياً'}],
- 29:[{id:'lab-distance-displacement',lab:'distance-displacement',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 25',title:'المسافة والإزاحة',label:'▶ مختبر: المسافة والإزاحة'}],
- 32:[{id:'lab-velocity',lab:'velocity',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 28',title:'السرعة المتوسطة واللحظية',label:'▶ مختبر: السرعة المتوسطة واللحظية'}],
- 36:[{id:'lab-motion-graphs',lab:'motion-graphs',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 32',title:'منحنيات الحركة',label:'▶ مختبر: منحنيات الحركة'}],
- 39:[{id:'lab-const-accel',lab:'const-accel',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 35',title:'معادلات الحركة بتسارع ثابت',label:'▶ مختبر: معادلات الحركة بتسارع ثابت'}],
- 41:[{id:'lab-free-fall',lab:'free-fall',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 37',title:'السقوط الحر والمقذوف الرأسي',label:'▶ مختبر: السقوط الحر والمقذوف الرأسي'}],
- 50:[{id:'lab-hooke',lab:'hooke',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 46',title:'قوة الاسترجاع في النابض',label:'▶ مختبر: قوة الاسترجاع في النابض'}],
- 51:[{id:'lab-circular',lab:'circular',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 47',title:'الحركة الدائرية والتسارع المركزي',label:'▶ مختبر: الحركة الدائرية والتسارع المركزي'}],
- 53:[{id:'lab-newton1',lab:'newton1',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 49',title:'القانون الأول لنيوتن',label:'▶ مختبر: القانون الأول لنيوتن'}],
- 55:[{id:'lab-newton2',lab:'newton2',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 51',title:'القانون الثاني لنيوتن',label:'▶ مختبر: القانون الثاني لنيوتن'}],
- 57:[{id:'lab-newton3',lab:'newton3',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 53',title:'القانون الثالث لنيوتن',label:'▶ مختبر: القانون الثالث لنيوتن'}],
- 70:[{id:'lab-pressure',lab:'pressure',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 66',title:'الضغط',label:'▶ مختبر: الضغط'}],
- 73:[{id:'lab-liquid-pressure',lab:'liquid-pressure',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 69',title:'ضغط السائل والضغط المطلق',label:'▶ مختبر: ضغط السائل والضغط المطلق'}],
- 76:[{id:'lab-pascal',lab:'pascal',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 72',title:'مبدأ باسكال',label:'▶ مختبر: مبدأ باسكال'},{id:'x3-pascal-72',x3d:'pascal',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 72',title:'مبدأ باسكال (3D)',label:'🧊 نموذج ثلاثي الأبعاد: مبدأ باسكال'}],
- 79:[{id:'lab-archimedes',lab:'archimedes',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 75',title:'قاعدة أرخميدس',label:'▶ مختبر: قاعدة أرخميدس'},{id:'x3-archimedes-75',x3d:'archimedes',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 75',title:'قاعدة أرخميدس (3D)',label:'🧊 نموذج ثلاثي الأبعاد: قاعدة أرخميدس'}],
- 92:[{id:'lab-specific-heat',lab:'specific-heat',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 88',title:'كمية الحرارة والحرارة النوعية',label:'▶ مختبر: كمية الحرارة والحرارة النوعية'}],
- 95:[{id:'lab-equilibrium',lab:'equilibrium',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 91',title:'الاتزان الحراري',label:'▶ مختبر: الاتزان الحراري'}],
- 98:[{id:'lab-latent-heat',lab:'latent-heat',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 94',title:'الحرارة الكامنة ومنحنى التسخين',label:'▶ مختبر: الحرارة الكامنة ومنحنى التسخين'}],
- 102:[{id:'lab-expansion',lab:'expansion',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 98',title:'التمدد الحراري',label:'▶ مختبر: التمدد الحراري'},{id:'x3-expansion-98',x3d:'expansion',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 98',title:'التمدد الحراري (3D)',label:'🧊 نموذج ثلاثي الأبعاد: التمدد الحراري'}],
- 108:[{id:'lab-temp-scales',lab:'temp-scales',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 104',title:'تدريجات درجة الحرارة',label:'▶ مختبر: تدريجات درجة الحرارة'}],
- 114:[{id:'lab-ideal-gas',lab:'ideal-gas',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 110',title:'معادلة الغاز المثالي',label:'▶ مختبر: معادلة الغاز المثالي'},{id:'x3-gas-110',x3d:'gas',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 110',title:'جسيمات الغاز (3D)',label:'🧊 نموذج ثلاثي الأبعاد: جسيمات الغاز'}],
- 116:[{id:'lab-gas-laws',lab:'gas-laws',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 112',title:'قوانين الغازات',label:'▶ مختبر: قوانين الغازات'},{id:'x3-gas-112',x3d:'gas',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 112',title:'جسيمات الغاز (3D)',label:'🧊 نموذج ثلاثي الأبعاد: جسيمات الغاز'}],
- 124:[{id:'lab-first-law',lab:'first-law',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 120',title:'القانون الأول في الديناميكا الحرارية',label:'▶ مختبر: القانون الأول في الديناميكا الحرارية'}],
- 135:[{id:'lab-celestial-sphere',lab:'celestial-sphere',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 131',title:'الكرة السماوية',label:'▶ مختبر: الكرة السماوية'},{id:'x3-celestial-131',x3d:'celestial',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 131',title:'الكرة السماوية (3D)',label:'🧊 نموذج ثلاثي الأبعاد: الكرة السماوية'}],
- 138:[{id:'lab-equatorial-coords',lab:'equatorial-coords',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 134',title:'الإحداثيات الاستوائية',label:'▶ مختبر: الإحداثيات الاستوائية'},{id:'x3-equatorial-134',x3d:'equatorial',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 134',title:'الإحداثيات الاستوائية (3D)',label:'🧊 نموذج ثلاثي الأبعاد: الإحداثيات الاستوائية'}],
- 141:[{id:'lab-seasons',lab:'seasons',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 137',title:'الفصول الأربعة',label:'▶ مختبر: الفصول الأربعة'},{id:'x3-seasons-137',x3d:'seasons',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 137',title:'الفصول الأربعة (3D)',label:'🧊 نموذج ثلاثي الأبعاد: الفصول الأربعة'}],
- 144:[{id:'lab-moon-phases',lab:'moon-phases',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 140',title:'أطوار القمر والخسوف والكسوف',label:'▶ مختبر: أطوار القمر والخسوف والكسوف'},{id:'x3-moon-140',x3d:'moon',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 140',title:'أطوار القمر (3D)',label:'🧊 نموذج ثلاثي الأبعاد: أطوار القمر'}],
- 149:[{id:'lab-circumpolar',lab:'circumpolar',scene:'lab',box:[70,22,620,72],cover:false,badge:'tl',fig:'المختبر التفاعلي · ص 145',title:'النجوم أبدية الظهور',label:'▶ مختبر: النجوم أبدية الظهور'},{id:'x3-circumpolar-145',x3d:'circumpolar',scene:'lab',box:[70,78,620,128],cover:false,badge:'tl x3',fig:'نموذج ثلاثي الأبعاد · ص 145',title:'النجوم أبدية الظهور (3D)',label:'🧊 نموذج ثلاثي الأبعاد: النجوم أبدية الظهور'}]
+ 10:[{id:'s-span-10',x3d:'span',scene:'lab',box:[326, 631, 784, 696],cover:false,badge:'tl',fig:'صفحة 6 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 12:[{id:'s-vernier-12',x3d:'vernier',scene:'lab',box:[273, 210, 1057, 550],cover:false,badge:'tl',fig:'صفحة 8 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 13:[{id:'s-vernier-13',x3d:'vernier',scene:'lab',box:[202, 432, 448, 707],cover:false,badge:'tl',fig:'صفحة 9 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 14:[{id:'s-micrometer-14',x3d:'micrometer',scene:'lab',box:[187, 582, 551, 800],cover:false,badge:'tl',fig:'صفحة 10 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 16:[{id:'s-units-16',x3d:'units',scene:'lab',box:[70, 1106, 374, 1170],cover:false,badge:'tl',fig:'صفحة 12 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 21:[{id:'s-vecdraw-21',x3d:'vecdraw',scene:'lab',box:[136, 531, 1249, 665],cover:false,badge:'tl',fig:'صفحة 17 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 23:[{id:'s-vecadd-23',x3d:'vecadd',scene:'lab',box:[569, 355, 843, 606],cover:false,badge:'tl',fig:'صفحة 19 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 24:[{id:'s-vecadd-24',x3d:'vecadd',scene:'lab',box:[761, 797, 1117, 1029],cover:false,badge:'tl',fig:'صفحة 20 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 25:[{id:'s-veccomp-25',x3d:'veccomp',scene:'lab',box:[535, 625, 993, 689],cover:false,badge:'tl',fig:'صفحة 21 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 30:[{id:'s-disp-30',x3d:'disp',scene:'lab',box:[145, 600, 661, 1017],cover:false,badge:'tl',fig:'صفحة 26 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 32:[{id:'s-avgvel-32',x3d:'avgvel',scene:'lab',box:[145, 438, 704, 761],cover:false,badge:'tl',fig:'صفحة 28 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 34:[{id:'s-xtgraph-34',x3d:'xtgraph',scene:'lab',box:[135, 353, 593, 729],cover:false,badge:'tl',fig:'صفحة 30 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 35:[{id:'s-accel-35',x3d:'accel',scene:'lab',box:[145, 473, 622, 655],cover:false,badge:'tl',fig:'صفحة 31 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 37:[{id:'s-motiongraphs-37',x3d:'motiongraphs',scene:'lab',box:[157, 857, 675, 1176],cover:false,badge:'tl',fig:'صفحة 33 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 38:[{id:'s-motiongraphs-38',x3d:'motiongraphs',scene:'lab',box:[205, 756, 649, 1038],cover:false,badge:'tl',fig:'صفحة 34 من الكتاب',label:'▶ محاكاة تفاعلية',preset:{"mode": "dec"}}],
+ 42:[{id:'s-freefall-42',x3d:'freefall',scene:'lab',box:[135, 1107, 556, 1652],cover:false,badge:'tl',fig:'صفحة 38 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 43:[{id:'s-gmeasure-43',x3d:'gmeasure',scene:'lab',box:[145, 405, 291, 742],cover:false,badge:'tl',fig:'صفحة 39 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 51:[{id:'s-forces-51',x3d:'forces',scene:'lab',box:[186, 211, 393, 519],cover:false,badge:'tl',fig:'صفحة 47 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 53:[{id:'s-spring-53',x3d:'spring',scene:'lab',box:[220, 1195, 493, 1391],cover:false,badge:'tl',fig:'صفحة 49 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 54:[{id:'s-inertia-54',x3d:'inertia',scene:'lab',box:[143, 1136, 741, 1344],cover:false,badge:'tl',fig:'صفحة 50 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 55:[{id:'s-newton2-55',x3d:'newton2',scene:'lab',box:[151, 480, 1110, 736],cover:false,badge:'tl',fig:'صفحة 51 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 58:[{id:'s-action-58',x3d:'action',scene:'lab',box:[135, 848, 658, 1150],cover:false,badge:'tl',fig:'صفحة 54 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 60:[{id:'s-spring-60',x3d:'spring',scene:'lab',box:[176, 1147, 347, 1293],cover:false,badge:'tl',fig:'صفحة 56 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 69:[{id:'s-jets-69',x3d:'jets',scene:'lab',box:[165, 491, 494, 806],cover:false,badge:'tl',fig:'صفحة 65 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 71:[{id:'s-depth-71',x3d:'depth',scene:'lab',box:[166, 436, 541, 803],cover:false,badge:'tl',fig:'صفحة 67 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 72:[{id:'s-depth-72',x3d:'depth',scene:'lab',box:[135, 373, 559, 583],cover:false,badge:'tl',fig:'صفحة 68 من الكتاب',label:'▶ محاكاة تفاعلية',preset:{"liq": "o"}}],
+ 74:[{id:'s-barometer-74',x3d:'barometer',scene:'lab',box:[134, 1283, 439, 1619],cover:false,badge:'tl',fig:'صفحة 70 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 75:[{id:'s-dam-75',x3d:'dam',scene:'lab',box:[185, 693, 674, 1150],cover:false,badge:'tl',fig:'صفحة 71 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 76:[{id:'s-pascal-76',x3d:'pascal',scene:'lab',box:[142, 825, 347, 1149],cover:false,badge:'tl x3',fig:'صفحة 72 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 77:[{id:'s-pascal-77',x3d:'pascal',scene:'lab',box:[184, 137, 724, 442],cover:false,badge:'tl x3',fig:'صفحة 73 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 79:[{id:'s-archimedes-79',x3d:'archimedes',scene:'lab',box:[141, 439, 480, 745],cover:false,badge:'tl x3',fig:'صفحة 75 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 83:[{id:'s-hydrometer-83',x3d:'hydrometer',scene:'lab',box:[70, 40, 620, 100],cover:false,badge:'tl',fig:'صفحة 79 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 91:[{id:'s-heatqty-91',x3d:'heatqty',scene:'lab',box:[166, 415, 505, 665],cover:false,badge:'tl',fig:'صفحة 87 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 92:[{id:'s-specheat-92',x3d:'specheat',scene:'lab',box:[171, 1046, 529, 1211],cover:false,badge:'tl',fig:'صفحة 88 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 95:[{id:'s-specheat-95',x3d:'specheat',scene:'lab',box:[295, 218, 922, 402],cover:false,badge:'tl',fig:'صفحة 91 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 96:[{id:'s-mixing-96',x3d:'mixing',scene:'lab',box:[145, 368, 543, 708],cover:false,badge:'tl',fig:'صفحة 92 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 98:[{id:'s-heatcurve-98',x3d:'heatcurve',scene:'lab',box:[166, 526, 624, 589],cover:false,badge:'tl',fig:'صفحة 94 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 102:[{id:'s-expansion-102',x3d:'expansion',scene:'lab',box:[170, 887, 474, 1072],cover:false,badge:'tl x3',fig:'صفحة 98 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 103:[{id:'s-linexp-103',x3d:'linexp',scene:'lab',box:[144, 623, 583, 774],cover:false,badge:'tl',fig:'صفحة 99 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 106:[{id:'s-liqexp-106',x3d:'liqexp',scene:'lab',box:[143, 434, 438, 644],cover:false,badge:'tl',fig:'صفحة 102 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 108:[{id:'s-tempscales-108',x3d:'tempscales',scene:'lab',box:[193, 1342, 576, 1600],cover:false,badge:'tl',fig:'صفحة 104 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 113:[{id:'s-brownian-113',x3d:'brownian',scene:'lab',box:[223, 215, 681, 273],cover:false,badge:'tl',fig:'صفحة 109 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 114:[{id:'s-gas-114',x3d:'gas',scene:'lab',box:[70, 40, 620, 100],cover:false,badge:'tl x3',fig:'صفحة 110 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 115:[{id:'s-gaslaw-115',x3d:'gaslaw',scene:'lab',box:[535, 207, 993, 271],cover:false,badge:'tl',fig:'صفحة 111 من الكتاب',label:'▶ محاكاة تفاعلية',preset:{"law": "boyle"}}],
+ 117:[{id:'s-gaslaw-117',x3d:'gaslaw',scene:'lab',box:[135, 191, 559, 453],cover:false,badge:'tl',fig:'صفحة 113 من الكتاب',label:'▶ محاكاة تفاعلية',preset:{"law": "charles"}}],
+ 119:[{id:'s-gaslaw-119',x3d:'gaslaw',scene:'lab',box:[145, 980, 348, 1325],cover:false,badge:'tl',fig:'صفحة 115 من الكتاب',label:'▶ محاكاة تفاعلية',preset:{"law": "gay"}}],
+ 121:[{id:'s-firstlaw-121',x3d:'firstlaw',scene:'lab',box:[187, 1146, 335, 1612],cover:false,badge:'tl',fig:'صفحة 117 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 123:[{id:'s-zeroth-123',x3d:'zeroth',scene:'lab',box:[70, 234, 391, 296],cover:false,badge:'tl',fig:'صفحة 119 من الكتاب',label:'▶ محاكاة تفاعلية'}],
+ 135:[{id:'s-celestial-135',x3d:'celestial',scene:'lab',box:[135, 140, 509, 564],cover:false,badge:'tl x3',fig:'صفحة 131 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 136:[{id:'s-celestial-136',x3d:'celestial',scene:'lab',box:[135, 974, 571, 1398],cover:false,badge:'tl x3',fig:'صفحة 132 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 138:[{id:'s-celestial-138',x3d:'celestial',scene:'lab',box:[135, 879, 562, 1237],cover:false,badge:'tl x3',fig:'صفحة 134 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 139:[{id:'s-equatorial-139',x3d:'equatorial',scene:'lab',box:[200, 444, 629, 834],cover:false,badge:'tl x3',fig:'صفحة 135 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 140:[{id:'s-equatorial-140',x3d:'equatorial',scene:'lab',box:[135, 1388, 727, 1792],cover:false,badge:'tl x3',fig:'صفحة 136 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 141:[{id:'s-seasons-141',x3d:'seasons',scene:'lab',box:[135, 749, 600, 1064],cover:false,badge:'tl x3',fig:'صفحة 137 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 142:[{id:'s-seasons-142',x3d:'seasons',scene:'lab',box:[142, 145, 690, 590],cover:false,badge:'tl x3',fig:'صفحة 138 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 143:[{id:'s-gnomon-143',x3d:'gnomon',scene:'lab',box:[70, 350, 472, 419],cover:false,badge:'tl x3',fig:'صفحة 139 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 144:[{id:'s-moon-144',x3d:'moon',scene:'lab',box:[167, 780, 628, 1140],cover:false,badge:'tl x3',fig:'صفحة 140 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 145:[{id:'s-moon-145',x3d:'moon',scene:'lab',box:[343, 510, 801, 574],cover:false,badge:'tl x3',fig:'صفحة 141 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}],
+ 146:[{id:'s-eclipse-146',x3d:'eclipse',scene:'lab',box:[131, 846, 662, 1031],cover:false,badge:'tl',fig:'صفحة 142 من الكتاب',label:'▶ محاكاة تفاعلية',preset:{"mode": "lunar"}}],
+ 147:[{id:'s-eclipse-147',x3d:'eclipse',scene:'lab',box:[134, 591, 774, 975],cover:false,badge:'tl',fig:'صفحة 143 من الكتاب',label:'▶ محاكاة تفاعلية',preset:{"mode": "solar"}}],
+ 148:[{id:'s-eclipse-148',x3d:'eclipse',scene:'lab',box:[135, 352, 686, 728],cover:false,badge:'tl',fig:'صفحة 144 من الكتاب',label:'▶ محاكاة تفاعلية',preset:{"mode": "solar"}}],
+ 151:[{id:'s-circumpolar-151',x3d:'circumpolar',scene:'lab',box:[187, 289, 641, 671],cover:false,badge:'tl x3',fig:'صفحة 147 من الكتاب',label:'🧊 نموذج ثلاثي الأبعاد'}]
 };
 const TOC=[
  {p:1,t:'الغلاف'},
@@ -302,48 +333,7 @@ const TOC=[
  {p:87,t:'الوحدة الثالثة: الحرارة',u:1},
  {p:89,t:'الفصل الأول: الحرارة وأثرها على المواد'},
  {p:111,t:'الفصل الثاني: الديناميكا الحرارية'},
- {p:130,t:'الوحدة الرابعة: الفلك',u:1},
- {p:11,t:'مختبر: القياس بالورنية والميكروميتر'},
- {p:15,t:'مختبر: تحويل الوحدات وتحليل الأبعاد'},
- {p:22,t:'مختبر: جمع المتجهات بيانياً'},
- {p:25,t:'مختبر: جمع المتجهات حسابياً'},
- {p:29,t:'مختبر: المسافة والإزاحة'},
- {p:32,t:'مختبر: السرعة المتوسطة واللحظية'},
- {p:36,t:'مختبر: منحنيات الحركة'},
- {p:39,t:'مختبر: معادلات الحركة بتسارع ثابت'},
- {p:41,t:'مختبر: السقوط الحر والمقذوف الرأسي'},
- {p:50,t:'مختبر: قوة الاسترجاع في النابض'},
- {p:51,t:'مختبر: الحركة الدائرية والتسارع المركزي'},
- {p:53,t:'مختبر: القانون الأول لنيوتن'},
- {p:55,t:'مختبر: القانون الثاني لنيوتن'},
- {p:57,t:'مختبر: القانون الثالث لنيوتن'},
- {p:70,t:'مختبر: الضغط'},
- {p:73,t:'مختبر: ضغط السائل والضغط المطلق'},
- {p:76,t:'مختبر: مبدأ باسكال'},
- {p:79,t:'مختبر: قاعدة أرخميدس'},
- {p:92,t:'مختبر: كمية الحرارة والحرارة النوعية'},
- {p:95,t:'مختبر: الاتزان الحراري'},
- {p:98,t:'مختبر: الحرارة الكامنة ومنحنى التسخين'},
- {p:102,t:'مختبر: التمدد الحراري'},
- {p:108,t:'مختبر: تدريجات درجة الحرارة'},
- {p:114,t:'مختبر: معادلة الغاز المثالي'},
- {p:116,t:'مختبر: قوانين الغازات'},
- {p:124,t:'مختبر: القانون الأول في الديناميكا الحرارية'},
- {p:135,t:'مختبر: الكرة السماوية'},
- {p:138,t:'مختبر: الإحداثيات الاستوائية'},
- {p:141,t:'مختبر: الفصول الأربعة'},
- {p:144,t:'مختبر: أطوار القمر والخسوف والكسوف'},
- {p:149,t:'مختبر: النجوم أبدية الظهور'},
- {p:76,t:'🧊 مبدأ باسكال (3D)'},
- {p:79,t:'🧊 قاعدة أرخميدس (3D)'},
- {p:102,t:'🧊 التمدد الحراري (3D)'},
- {p:114,t:'🧊 جسيمات الغاز (3D)'},
- {p:116,t:'🧊 جسيمات الغاز (3D)'},
- {p:135,t:'🧊 الكرة السماوية (3D)'},
- {p:138,t:'🧊 الإحداثيات الاستوائية (3D)'},
- {p:141,t:'🧊 الفصول الأربعة (3D)'},
- {p:144,t:'🧊 أطوار القمر (3D)'},
- {p:149,t:'🧊 النجوم أبدية الظهور (3D)'}
+ {p:130,t:'الوحدة الرابعة: الفلك',u:1}
 ];TOC.sort((a,b)=>a.p-b.p);
 // ===== Native 3D scenes for Physics 10 (three.js, module scope) =====
 const D2R=Math.PI/180, R2D=180/Math.PI;
@@ -516,28 +506,364 @@ function drawPhase(cv,a){const k=cv.getContext('2d'),W=cv.width,r=W*.38,c=W/2;k.
  k.fillStyle='#263238';k.beginPath();k.arc(c,c,r,0,7);k.fill();const ph=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);const x=Math.cos(ph)*r;k.fillStyle='#f5f5f5';k.beginPath();
  if(ph<Math.PI){k.arc(c,c,r,-Math.PI/2,Math.PI/2,false);k.ellipse(c,c,Math.abs(x),r,0,Math.PI/2,-Math.PI/2,x<0)}else{k.arc(c,c,r,Math.PI/2,-Math.PI/2,false);k.ellipse(c,c,Math.abs(x),r,0,-Math.PI/2,Math.PI/2,x<0)}k.fill();
  k.fillStyle='#cfd8dc';k.font='700 20px Cairo';k.textAlign='center';k.direction='rtl';k.fillText('كما يُرى من الأرض',c,W-8)}
-// ---------- overlay ----------
-const X3=document.createElement('div');X3.id='x3d';X3.innerHTML='<div class="card"><div class="hd"><span class="b3">3D</span><div class="tt"><b></b><small></small></div><button class="x">رجوع للصفحة ✕</button></div><div class="body"><div class="vw"><canvas></canvas><div class="hint">اسحب للتدوير · عجلة الماوس أو إصبعان للتكبير</div></div><div class="side"><div class="ro"></div><div class="pn"></div></div></div></div>';
-document.body.appendChild(X3);let XR=null,XS=null,XC=null,XO=null,XB=null,XS_=null,raf=0,x3T=0;
+
+// ===== Native 2D simulations for Physics 10 + unified simulation overlay =====
+const GG=9.8;
+// ---------- 2D drawing helpers ----------
+function T2(c,s,x,y,o={}){c.save();c.font=`${o.w||700} ${o.fs||18}px Cairo,sans-serif`;c.fillStyle=o.col||'#e3f2f5';c.textAlign=o.al||'center';c.textBaseline=o.bl||'middle';c.direction=o.dir||'rtl';c.fillText(s,x,y);c.restore()}
+function TL(c,s,x,y,o={}){T2(c,s,x,y,Object.assign({dir:'ltr'},o))}
+function AR2(c,x0,y0,x1,y1,col='#ff7043',w=4,hd=14){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<1)return;c.save();c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1-Math.cos(a)*hd*.8,y1-Math.sin(a)*hd*.8);c.stroke();
+ c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-hd*Math.cos(a-.45),y1-hd*Math.sin(a-.45));c.lineTo(x1-hd*Math.cos(a+.45),y1-hd*Math.sin(a+.45));c.closePath();c.fill();c.restore()}
+function RR(c,x,y,w,h,r,fill,stroke,lw=2){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
+function LN(c,x0,y0,x1,y1,col,w=2,dash){c.save();c.strokeStyle=col;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.restore()}
+function CIR(c,x,y,r,fill,stroke,lw=2){c.beginPath();c.arc(x,y,r,0,7);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
+// plot: box [x,y,w,h], ranges, series [{pts:[[x,y]],col}], labels
+function PLOT(c,b,xr,yr,ser,xl,yl,o={}){const [X,Y,W,H]=b;RR(c,X,Y,W,H,10,'rgba(255,255,255,.04)','#18414c',1);const px=v=>X+40+(v-xr[0])/(xr[1]-xr[0])*(W-55),py=v=>Y+H-30-(v-yr[0])/(yr[1]-yr[0])*(H-45);
+ c.save();c.strokeStyle='#2a5966';c.lineWidth=1;for(let i=0;i<=4;i++){const gx=X+40+i*(W-55)/4,gy=Y+15+i*(H-45)/4;LN(c,gx,Y+15,gx,Y+H-30,'#173b45',1);LN(c,X+40,gy,X+W-15,gy,'#173b45',1);
+  TL(c,+(xr[0]+i*(xr[1]-xr[0])/4).toFixed(o.xd??1)+'',gx,Y+H-16,{fs:11,col:'#8fb3bd',w:600});TL(c,+(yr[1]-i*(yr[1]-yr[0])/4).toFixed(o.yd??1)+'',X+20,gy,{fs:11,col:'#8fb3bd',w:600})}
+ LN(c,px(xr[0]),py(Math.max(yr[0],Math.min(yr[1],0))),X+W-15,py(Math.max(yr[0],Math.min(yr[1],0))),'#8fb3bd',1.5);LN(c,X+40,Y+15,X+40,Y+H-30,'#8fb3bd',1.5);
+ for(const s of ser){if(!s.pts.length)continue;c.strokeStyle=s.col;c.fillStyle=s.col;c.lineWidth=s.w||3;if(s.dots){s.pts.forEach(([a,v])=>CIR(c,px(a),py(v),5,s.col))}else{c.beginPath();s.pts.forEach(([a,v],i)=>i?c.lineTo(px(a),py(v)):c.moveTo(px(a),py(v)));c.stroke()}}
+ T2(c,xl,X+W/2,Y+H-3,{fs:12,col:'#b2dfdb'});T2(c,yl,X+8,Y+8,{fs:12,col:'#b2dfdb',al:'left',dir:'rtl'});c.restore();return{px,py}}
+function sky(c,W,H,top='#0d2a33',bot='#07161c'){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,W,H)}
+const n1=v=>fx(v,1),n2=v=>fx(v,2),n0=v=>fx(v,0);
+const LIQ={w:['ماء',1000,'#29b6f6'],o:['زيت',800,'#ffca28'],s:['ماء مالح',1030,'#4dd0e1'],a:['كحول',790,'#ce93d8'],m:['زئبق',13600,'#b0bec5']};
+const MATS={w:['ماء',4186,'#29b6f6'],al:['ألمنيوم',900,'#b0bec5'],fe:['حديد',450,'#8d6e63'],cu:['نحاس',385,'#ff8a65']};
+
+const S2D={
+// ===================================================== الوحدة الأولى: القياس
+span:{title:'أهمية توحيد أداة القياس',build(S){S.who=0;S.rows=[];const P=[['سامي',17],['ليلى',19],['أحمد',21],['هدى',23],['المسطرة (متر)',100]];const L=150;S.prog=0;
+ return{steps:P.length,step(i){S.who=i;S.prog=0},ctl:[{t:'btn',label:'قِس طول الطاولة الآن',on:()=>{S.prog=0.0001}}],
+ tick(dt){if(S.prog>0&&S.prog<1){S.prog=Math.min(1,S.prog+dt*.35);if(S.prog>=1){const [n,sp]=P[S.who];const k=L/sp;if(!S.rows.find(r=>r[0]===n))S.rows.push([n,sp+' سم',fx(k,1),fx(k,1)+' '+(sp===100?'متر':'شبر')])}}},
+ draw(c,W,H){sky(c,W,H);const [n,sp]=P[S.who];const x0=150,x1=850,y=360,px=(x1-x0)/L;RR(c,x0,y,x1-x0,30,6,'#8d6e63','#5d4037');RR(c,x0+20,y+30,20,180,4,'#6d4c41');RR(c,x1-40,y+30,20,180,4,'#6d4c41');
+  T2(c,'طاولة طولها ١٥٠ سم',(x0+x1)/2,y+65,{col:'#ffcc80'});const k=L/sp,shown=Math.floor(k*S.prog+1e-6);
+  for(let i=0;i<shown;i++){const a=x1-i*sp*px,b=a-sp*px;c.strokeStyle=sp===100?'#ffd54f':'#80deea';c.lineWidth=3;c.beginPath();c.moveTo(a,y-6);c.quadraticCurveTo((a+b)/2,y-60,b,y-6);c.stroke();T2(c,fx(i+1,0),(a+b)/2,y-48,{fs:14,col:'#fff'})}
+  T2(c,'يقيس الآن: '+n+' (طول '+(sp===100?'المتر':'شبره')+' '+AD(sp)+' سم)',W/2,80,{fs:22});T2(c,'العدد = '+fx(k*S.prog,1),W/2,120,{fs:20,col:'#ffd54f'})},
+ ro:()=>`كل طالب حصل على عدد مختلف لطول الطاولة نفسها لأن طول الشبر يختلف من شخص لآخر.<br><b>الاستنتاج:</b> يجب توحيد أداة القياس (وحدة قياس معيارية مثل المتر).`,
+ table:{cols:['القائس','طول الأداة','عدد المرات','النتيجة']}}}},
+vernier:{title:'القياس بالورنية',build(S){S.w=24.7;S.div=10;
+ return{ctl:[{t:'range',k:'w',label:'عرض الجسم المقيس',min:5,max:80,step:.05,fmt:v=>'؟'},{t:'sel',k:'div',label:'عدد أقسام الورنية (الدقة)',opts:[[10,'١٠ أقسام — دقة ٠٫١ ملم'],[20,'٢٠ قسمًا — دقة ٠٫٠٥ ملم']]},{t:'btn',label:'سجّل القراءة',on:()=>S.rows.push([n2(S.w),AD(Math.floor(S.w))+' ملم',AD(S.k),n2(S.read)+' ملم'])},{t:'chk',k:'show',label:'إظهار طريقة القراءة'}],
+ tick(){S.div=+S.div;const lc=1/S.div;S.read=Math.round(S.w/lc)*lc;S.k=Math.round((S.read-Math.floor(S.read+1e-9))/lc);S.rows=S.rows||[]},
+ draw(c,W,H){sky(c,W,H);const sc=10,x0=120,y=250,d=S.div,vl=(d===10?9:19)/d;// vernier division length mm
+  RR(c,x0-60,y-120,60,240,8,'#90a4ae');RR(c,x0,y-120,820,70,4,'#cfd8dc','#90a4ae');RR(c,x0-60,y-50,40,150,4,'#90a4ae');
+  for(let m=0;m<=80;m++){const x=x0+m*sc;LN(c,x,y-50,x,y-50-(m%10?(m%5?12:18):28),'#263238',1.5);if(m%10===0)TL(c,AD(m/10),x,y-95,{fs:14,col:'#263238'})}
+  TL(c,'سم',x0+810,y-95,{fs:12,col:'#263238'});
+  const vx=x0+S.w*sc;RR(c,vx-12,y-50,d*vl*sc+40,60,4,'#ffe082','#ffb300');RR(c,vx-12,y+10,40,90,4,'#ffb300');
+  for(let i=0;i<=d;i++){const x=vx+i*vl*sc;const on=i===S.k;LN(c,x,y-50,x,y-50+(i%5?12:20),on&&S.show?'#e53935':'#5d4037',on&&S.show?3:1.5);if(i%(d/10*5)===0)TL(c,AD(i/(d/10)),x,y-18,{fs:11,col:'#5d4037'})}
+  RR(c,x0-20,y+20,S.w*sc+8,60,6,'#4fc3f7','#0288d1');T2(c,'الجسم',x0-20+S.w*sc/2,y+50,{fs:15,col:'#01579b'});
+  if(S.show){LN(c,vx,y-60,vx,y-130,'#e53935',2,[5,4]);T2(c,'صفر الورنية بعد '+AD(Math.floor(S.read))+' ملم على المسطرة',vx,y-140,{fs:15,col:'#ff8a80'});T2(c,'خط الورنية المنطبق: رقم '+AD(S.k),vx+S.k*vl*sc,y+130,{fs:15,col:'#ff8a80'})}
+  T2(c,'القراءة = قراءة المسطرة + (رقم الخط المنطبق × الدقة)',W/2,500,{fs:18});if(S.show)TL(c,`${Math.floor(S.read)} + (${S.k} × ${1/d}) = ${S.read.toFixed(d===10?1:2)} mm`,W/2,540,{fs:20,col:'#ffd54f'})},
+ ro:()=>S.show?`القراءة = <b>${fx(S.read,S.div==10?1:2)} ملم</b> · الدقة = ${fx(1/S.div,2)} ملم`:'حرّك المنزلق لتغيير الجسم، ثم اقرأ الورنية بنفسك، وفعّل «إظهار طريقة القراءة» لتتحقق.',
+ table:{cols:['العرض الحقيقي','قراءة المسطرة','الخط المنطبق','القراءة']}}}},
+micrometer:{title:'القياس بالميكروميتر',build(S){S.d=6.37;S.show=false;S.rows=[];
+ return{ctl:[{t:'range',k:'d',label:'قطر الجسم (قلم رصاص)',min:1,max:20,step:.01,fmt:v=>'؟'},{t:'chk',k:'show',label:'إظهار طريقة القراءة'},{t:'btn',label:'سجّل القراءة',on:()=>S.rows.push([n2(S.main),AD(S.th),n2(S.d)+' ملم'])}],
+ tick(){S.main=Math.floor(S.d*2)/2;S.th=Math.round((S.d-S.main)*100)},
+ draw(c,W,H){sky(c,W,H);const y=300,x0=150,sc=30;c.fillStyle='#90a4ae';c.beginPath();c.moveTo(80,y-20);c.lineTo(80,y+140);c.quadraticCurveTo(80,y+200,250,y+200);c.lineTo(500,y+200);c.lineTo(500,y+170);c.lineTo(250,y+170);c.quadraticCurveTo(110,y+170,110,y+140);c.lineTo(110,y-20);c.fill();
+  RR(c,110,y-18,40,36,3,'#cfd8dc');const sx=150+S.d*sc*.6;RR(c,150,y-14,S.d*sc*.6,28,4,'#ffca28','#ff8f00');T2(c,'القلم',150+S.d*sc*.3,y-30,{fs:13,col:'#ffe082'});
+  RR(c,sx,y-12,520-sx+150,24,3,'#cfd8dc');RR(c,520,y-40,300,80,6,'#b0bec5','#78909c');
+  for(let m=0;m<=Math.floor(S.d*2);m++){const x=520-((S.d*2-m)/2)*sc*.0+0;}
+  const base=520;LN(c,base-260,y,base,y,'#263238',2);for(let k=0;k<=Math.floor(S.main*2);k++){const x=base-(S.main-k/2)*sc*1.0-0;const xx=base-260+((k/2)/S.main||0)*240;}
+  // sleeve scale drawn relative to thimble edge
+  for(let k=0;k<=40;k++){const v=k*.5;if(v>S.main+0.001)break;const x=base-(S.d-v)*sc*.9;if(x<base-260)continue;LN(c,x,y,x,k%2?y+12:y-14,'#263238',1.5);if(k%2===0&&k%10===0)TL(c,AD(v),x,y-26,{fs:12,col:'#263238'})}
+  RR(c,base,y-40,40,80,4,'#eceff1','#78909c');for(let j=-6;j<=6;j++){const val=(S.th+j+50)%50,yy=y-j*6.5;LN(c,base,yy,base+(val%5?10:18),yy,j===0?'#e53935':'#263238',j===0?2.5:1);if(val%5===0)TL(c,AD(val),base+28,yy,{fs:10,col:'#263238'})}
+  LN(c,base-260,y,base,y,'#263238',1);T2(c,'الأسطوانة الثابتة (كل قسم ٠٫٥ ملم)',base-130,y+70,{fs:14});T2(c,'الأسطوانة الدوّارة (٥٠ قسمًا = ٠٫٠١ ملم)',base+60,y-70,{fs:14});
+  T2(c,'القراءة = قراءة الأسطوانة الثابتة + (قسم الأسطوانة الدوّارة × ٠٫٠١)',W/2,520,{fs:18});if(S.show)TL(c,`${S.main.toFixed(1)} + (${S.th} × 0.01) = ${S.d.toFixed(2)} mm`,W/2,560,{fs:20,col:'#ffd54f'})},
+ ro:()=>S.show?`قطر القلم = <b>${n2(S.d)} ملم</b> · دقة الميكروميتر ٠٫٠١ ملم`:'غيّر قطر القلم، واقرأ الميكروميتر بنفسك، ثم فعّل «إظهار طريقة القراءة».',table:{cols:['الثابتة','الدوّارة','القطر']}}}},
+units:{title:'اشتقاق وحدات القياس (النظام الدولي)',build(S){const R=[['السرعة','المسافة ÷ الزمن','m ÷ s','m/s','م/ث'],['التسارع','التغير في السرعة ÷ الزمن','(m/s) ÷ s','m/s²','م/ث²'],['القوة','الكتلة × التسارع','kg × m/s²','kg·m/s² = N','نيوتن'],['الضغط','القوة ÷ المساحة','N ÷ m²','N/m² = Pa','باسكال'],['الكثافة','الكتلة ÷ الحجم','kg ÷ m³','kg/m³','كغ/م³'],['الشغل','القوة × الإزاحة','N × m','N·m = J','جول']];S.i=-1;
+ return{steps:R.length,step(i){S.i=i;S.rows=R.slice(0,i+1).map(r=>[r[0],r[1],r[3]])},
+ draw(c,W,H){sky(c,W,H);T2(c,'الكميات الأساسية: الطول (m) · الكتلة (kg) · الزمن (s)',W/2,60,{fs:20,col:'#80deea'});if(S.i<0){T2(c,'اضغط «التالي» لاشتقاق أول وحدة',W/2,300,{fs:24});return}const r=R[S.i];
+  T2(c,r[0],W/2,150,{fs:40,col:'#ffd54f'});T2(c,r[0]+' = '+r[1],W/2,230,{fs:24});TL(c,'['+r[0]+'] = '+r[2],W/2,310,{fs:28,col:'#e3f2f5',dir:'rtl'});TL(c,r[3],W/2,390,{fs:44,col:'#69f0ae'});T2(c,'وتُقرأ: '+r[4],W/2,460,{fs:22,col:'#b2dfdb'})},
+ ro:()=>S.i<0?'وحدات الكميات المشتقة تُشتق من وحدات الكميات الأساسية بتطبيق القانون الذي يعرّف الكمية.':`وحدة <b>${R[S.i][0]}</b> في النظام الدولي: <b dir="ltr">${R[S.i][3]}</b>`,table:{cols:['الكمية','العلاقة','الوحدة']}}}},
+// ===================================================== المتجهات
+vecdraw:{title:'تمثيل المتجه بيانيًا',build(S){S.mag=5;S.ang=30;S.sc=1;
+ return{ctl:[{t:'range',k:'mag',label:'مقدار المتجه',min:1,max:10,step:.5,fmt:v=>n1(v)+' وحدة'},{t:'range',k:'ang',label:'الاتجاه (الزاوية مع محور السينات الموجب)',min:0,max:360,step:5,fmt:v=>n0(v)+'°'},{t:'sel',k:'sc',label:'مقياس الرسم',opts:[[1,'١ سم : ١ وحدة'],[0.5,'١ سم : ٢ وحدة']]}],
+ draw(c,W,H){sky(c,W,H);const ox=W/2,oy=H/2+20,u=40*S.sc;for(let i=-12;i<=12;i++){LN(c,ox+i*40,40,ox+i*40,H-40,'#123540',1);LN(c,ox-480,oy+i*40,ox+480,oy+i*40,'#123540',1)}
+  LN(c,ox-480,oy,ox+480,oy,'#8fb3bd',2);LN(c,ox,40,ox,H-40,'#8fb3bd',2);T2(c,'شرق (+س)',ox+440,oy-14,{fs:13});T2(c,'شمال (+ص)',ox+50,52,{fs:13});
+  const a=S.ang*D2R,x=ox+S.mag*u*Math.cos(a),y=oy-S.mag*u*Math.sin(a);c.save();c.strokeStyle='#ffd54f';c.lineWidth=2;c.beginPath();c.arc(ox,oy,50,0,-a,true);c.stroke();c.restore();
+  T2(c,fx(S.ang,0)+'°',ox+70*Math.cos(a/2),oy-70*Math.sin(a/2),{fs:15,col:'#ffd54f'});AR2(c,ox,oy,x,y,'#ff7043',5,18);T2(c,'أ',x+18,y-14,{fs:22,col:'#ff7043'});
+  T2(c,'طول السهم = '+fx(S.mag*S.sc,1)+' سم',W/2,H-18,{fs:15,col:'#b2dfdb'})},
+ ro:()=>`المتجه أ: المقدار = <b>${n1(S.mag)} وحدة</b>، والاتجاه = <b>${n0(S.ang)}°</b> مع محور السينات الموجب.<br>يُمثَّل بسهم: طوله يدل على المقدار (حسب مقياس الرسم) ورأسه يدل على الاتجاه.`}}},
+vecadd:{title:'جمع المتجهات بيانيًا',build(S){S.a=[4,1];S.b=[1,3];S.mode='tail';S.sub=false;let drag=null;
+ return{ctl:[{t:'sel',k:'mode',label:'الطريقة',opts:[['tail','طريقة الذيل بالرأس (المضلع)'],['par','طريقة متوازي الأضلاع']]},{t:'chk',k:'sub',label:'طرح المتجهين (أ − ب)'},{t:'btn',label:'متجهان متعامدان (٣ ، ٤)',on:()=>{S.a=[3,0];S.b=[0,4]}},{t:'btn',label:'متجهان متوازيان',on:()=>{S.a=[3,0];S.b=[2,0]}},{t:'btn',label:'متجهان متعاكسان',on:()=>{S.a=[4,0];S.b=[-2,0]}}],
+ down(x,y){const o=this._o;for(const k of ['a','b']){const v=S[k],px=o.ox+v[0]*o.u,py=o.oy-v[1]*o.u;if(Math.hypot(x-px,y-py)<25){drag=k;return true}}},move(x,y){if(!drag)return;const o=this._o;S[drag]=[Math.round((x-o.ox)/o.u*2)/2,Math.round((o.oy-y)/o.u*2)/2]},up(){drag=null},
+ draw(c,W,H){sky(c,W,H);const o=this._o={ox:W*.42,oy:H*.62,u:50};for(let i=-12;i<=12;i++){LN(c,o.ox+i*50,20,o.ox+i*50,H-20,'#123540',1);LN(c,20,o.oy+i*50,W-20,o.oy+i*50,'#123540',1)}LN(c,20,o.oy,W-20,o.oy,'#2f6a78',1.5);LN(c,o.ox,20,o.ox,H-20,'#2f6a78',1.5);
+  const P=v=>[o.ox+v[0]*o.u,o.oy-v[1]*o.u],a=S.a,b=S.sub?[-S.b[0],-S.b[1]]:S.b,r=[a[0]+b[0],a[1]+b[1]];
+  AR2(c,o.ox,o.oy,...P(a),'#4fc3f7',5);T2(c,'أ',P(a)[0]+14,P(a)[1]-14,{col:'#4fc3f7',fs:20});
+  if(S.mode==='tail'){AR2(c,...P(a),...P(r),'#ffb74d',5);T2(c,S.sub?'−ب':'ب',(P(a)[0]+P(r)[0])/2+16,(P(a)[1]+P(r)[1])/2-12,{col:'#ffb74d',fs:20})}
+  else{AR2(c,o.ox,o.oy,...P(b),'#ffb74d',5);T2(c,S.sub?'−ب':'ب',P(b)[0]+14,P(b)[1]-14,{col:'#ffb74d',fs:20});LN(c,...P(a),...P(r),'#ffb74d',1.5,[6,5]);LN(c,...P(b),...P(r),'#4fc3f7',1.5,[6,5])}
+  if(S.sub){AR2(c,o.ox,o.oy,...P(S.b),'rgba(255,183,77,.35)',3);}
+  AR2(c,o.ox,o.oy,...P(r),'#69f0ae',6,20);T2(c,'المحصلة ح',P(r)[0]+30,P(r)[1]+20,{col:'#69f0ae',fs:18});
+  [['a','#4fc3f7'],['b','#ffb74d']].forEach(([k,col])=>CIR(c,...P(S[k]),9,null,col,3));T2(c,'اسحب رأسي المتجهين لتغييرهما',W*.42,30,{fs:14,col:'#8fb3bd'});S._r=r},
+ ro:()=>{const r=S._r||[0,0],m=Math.hypot(...r),t=Math.atan2(r[1],r[0])*R2D;return `أ = (${n1(S.a[0])} ، ${n1(S.a[1])}) · ب = (${n1(S.b[0])} ، ${n1(S.b[1])})<br>مقدار المحصلة <b>|ح| = ${n2(m)} وحدة</b> · اتجاهها <b>${n0((t+360)%360)}°</b> مع محور السينات الموجب<br><small>قِس طول المحصلة بالمسطرة وزاويتها بالمنقلة، ثم قارن.</small>`}}}},
+veccomp:{title:'جمع المتجهات حسابيًا',build(S){S.A=6;S.B=8;S.case='perp';S.i=-1;
+ const calc=()=>{const A=+S.A,B=+S.B;if(S.case==='same')return[['المتجهان في الاتجاه نفسه','ح = أ + ب',`${A} + ${B}`,n1(A+B)+' (باتجاههما)']];if(S.case==='opp')return[['المتجهان متعاكسان','ح = أ − ب',`${Math.max(A,B)} − ${Math.min(A,B)}`,n1(Math.abs(A-B))+' (باتجاه الأكبر)']];
+  const R=Math.hypot(A,B),t=Math.atan(B/A)*R2D;return[['المتجهان متعامدان','ح² = أ² + ب²',`${A}² + ${B}² = ${A*A+B*B}`,'ح = '+n2(R)],['اتجاه المحصلة','ظا θ = ب ÷ أ',`${B} ÷ ${A} = ${(B/A).toFixed(3)}`,'θ = '+n1(t)+'°']]};
+ return{steps:2,step(i){S.i=i;S.rows=calc().slice(0,i+1)},ctl:[{t:'sel',k:'case',label:'وضع المتجهين',opts:[['same','في الاتجاه نفسه'],['opp','متعاكسان'],['perp','متعامدان']]},{t:'range',k:'A',label:'مقدار أ',min:1,max:12,step:1,fmt:n0},{t:'range',k:'B',label:'مقدار ب',min:1,max:12,step:1,fmt:n0}],
+ tick(){S.rows=calc().slice(0,Math.max(0,S.i+1))},
+ draw(c,W,H){sky(c,W,H);const u=28,ox=200,oy=420,A=+S.A,B=+S.B;
+  if(S.case==='perp'){AR2(c,ox,oy,ox+A*u,oy,'#4fc3f7',5);AR2(c,ox+A*u,oy,ox+A*u,oy-B*u,'#ffb74d',5);AR2(c,ox,oy,ox+A*u,oy-B*u,'#69f0ae',6);T2(c,'أ = '+AD(A),ox+A*u/2,oy+24,{col:'#4fc3f7'});T2(c,'ب = '+AD(B),ox+A*u+40,oy-B*u/2,{col:'#ffb74d'});T2(c,'ح',ox+A*u/2-20,oy-B*u/2-16,{col:'#69f0ae',fs:22});c.strokeStyle='#ffd54f';c.beginPath();c.arc(ox,oy,40,-Math.atan2(B,A),0);c.stroke();T2(c,'θ',ox+56,oy-14,{col:'#ffd54f'})}
+  else{const s=S.case==='same'?1:-1;AR2(c,ox,oy-60,ox+A*u,oy-60,'#4fc3f7',5);AR2(c,ox+A*u,oy-20,ox+A*u+s*B*u,oy-20,'#ffb74d',5);const R=A+s*B;AR2(c,ox,oy+30,ox+R*u,oy+30,'#69f0ae',6);T2(c,'أ',ox+A*u/2,oy-80,{col:'#4fc3f7'});T2(c,'ب',ox+A*u+s*B*u/2,oy-40,{col:'#ffb74d'});T2(c,'ح',ox+R*u/2,oy+52,{col:'#69f0ae'})}
+  const rr=calc();T2(c,'خطوات الحل',760,80,{fs:20,col:'#80deea'});rr.slice(0,S.i+1).forEach((r,k)=>{T2(c,r[1],760,140+k*120,{fs:20});TL(c,r[2],760,180+k*120,{fs:20,col:'#e3f2f5'});T2(c,r[3],760,215+k*120,{fs:22,col:'#ffd54f'})});if(S.i<0)T2(c,'اضغط «التالي» لبدء الحل',760,200,{fs:18})},
+ ro:()=>'اختر وضع المتجهين ومقداريهما، ثم تابع خطوات الحل بزر «التالي».',table:{cols:['الحالة','القانون','التعويض','الناتج']}}}},
+// ===================================================== وصف الحركة
+disp:{title:'المسافة والإزاحة',build(S){S.path='L';S.t=0;S.play=false;const PATHS={L:[[0,0],[4,0],[4,3]],back:[[0,0],[6,0],[2,0]],sq:[[0,0],[4,0],[4,4],[0,4],[0,0]],zig:[[0,0],[2,2],[4,0],[6,2]]};
+ return{ctl:[{t:'sel',k:'path',label:'المسار',opts:[['L','شرقًا ٤ م ثم شمالًا ٣ م'],['back','شرقًا ٦ م ثم عودة ٤ م'],['sq','مسار مربع يعود لنقطة البداية'],['zig','مسار متعرّج']]},{t:'range',k:'t',label:'تقدّم الطالب على المسار',min:0,max:100,step:1,fmt:v=>n0(v)+'٪'},{t:'chk',k:'play',label:'تحريك'}],
+ tick(dt){if(S.play)S.t=(S.t+dt*15)%100.5;const P=PATHS[S.path];const segs=P.slice(1).map((p,i)=>Math.hypot(p[0]-P[i][0],p[1]-P[i][1]));const tot=segs.reduce((a,b)=>a+b,0);let d=tot*Math.min(1,S.t/100),acc=0,pos=P[0];S.dist=d;
+  for(let i=0;i<segs.length;i++){if(d<=acc+segs[i]){const f=(d-acc)/segs[i];pos=[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f];break}acc+=segs[i];pos=P[i+1]}S.pos=pos;S.P=P;S.tot=tot},
+ draw(c,W,H){sky(c,W,H);const u=70,ox=220,oy=470;for(let i=0;i<=10;i++){LN(c,ox+i*u-u,60,ox+i*u-u,H-40,'#123540',1);LN(c,ox-u,oy-i*u+u,ox+9*u,oy-i*u+u,'#123540',1)}
+  const X=p=>ox+p[0]*u,Y=p=>oy-p[1]*u;c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=3;c.setLineDash([8,6]);c.beginPath();S.P.forEach((p,i)=>i?c.lineTo(X(p),Y(p)):c.moveTo(X(p),Y(p)));c.stroke();c.setLineDash([]);
+  // traveled
+  c.strokeStyle='#ffb74d';c.lineWidth=6;c.beginPath();let acc=0,d=S.dist;c.moveTo(X(S.P[0]),Y(S.P[0]));for(let i=1;i<S.P.length;i++){const s=Math.hypot(S.P[i][0]-S.P[i-1][0],S.P[i][1]-S.P[i-1][1]);if(d>=acc+s){c.lineTo(X(S.P[i]),Y(S.P[i]));acc+=s}else{c.lineTo(X(S.pos),Y(S.pos));break}}c.stroke();
+  AR2(c,X(S.P[0]),Y(S.P[0]),X(S.pos),Y(S.pos),'#69f0ae',5,18);CIR(c,X(S.P[0]),Y(S.P[0]),8,'#fff');T2(c,'البداية',X(S.P[0]),Y(S.P[0])+24,{fs:14});CIR(c,X(S.pos),Y(S.pos),14,'#ff7043');
+  RR(c,W-280,70,240,110,12,'rgba(0,0,0,.35)');T2(c,'المسافة = '+fx(S.dist,1)+' م',W-160,105,{col:'#ffb74d',fs:20});T2(c,'الإزاحة = '+fx(Math.hypot(...S.pos),1)+' م',W-160,145,{col:'#69f0ae',fs:20})},
+ ro:()=>`<span style="color:#ffb74d">■</span> المسافة: طول المسار الفعلي = <b>${n1(S.dist)} م</b> (كمية قياسية)<br><span style="color:#69f0ae">■</span> الإزاحة: أقصر خط من البداية إلى النهاية = <b>${n1(Math.hypot(...S.pos))} م</b> (كمية متجهة)<br><small>${S.path==='sq'&&S.t>=99?'عاد الطالب لنقطة البداية: الإزاحة صفر رغم أن المسافة ١٦ م.':''}</small>`}}},
+avgvel:{title:'السرعة المتوسطة',build(S){S.t=0;S.play=true;S.rows=[];const cars=[{n:'السيارة (أ)',col:'#4fc3f7',f:t=>12*t},{n:'السيارة (ب)',col:'#ffb74d',f:t=>0}];
+ cars[1].f=t=>t<=5?1.6*t*t:40+16*(t-5);const marks=[20,40,60,80,100];const hit=[{},{}];
+ return{ctl:[{t:'chk',k:'play',label:'تشغيل السباق'},{t:'btn',label:'أعد السباق',on:()=>{S.t=0;S.rows=[];hit[0]={};hit[1]={};S.play=true}}],
+ tick(dt){if(!S.play)return;S.t=Math.min(12,S.t+dt*1.5);cars.forEach((car,k)=>{const x=car.f(S.t);marks.forEach(m=>{if(x>=m&&!hit[k][m]){let lo=0,hi=S.t;for(let i=0;i<30;i++){const md=(lo+hi)/2;car.f(md)>=m?hi=md:lo=md}hit[k][m]=hi;
+   const row=S.rows.find(r=>r[0]===AD(m)+' م');if(row)row[k+1]=fx(hi,2)+' ث';else S.rows.push([AD(m)+' م',k?'':fx(hi,2)+' ث',k?fx(hi,2)+' ث':''])}})});if(S.t>=12)S.play=false},
+ draw(c,W,H){sky(c,W,H);const x0=80,x1=920,px=(x1-x0)/100;cars.forEach((car,k)=>{const y=200+k*150;RR(c,x0-10,y-40,x1-x0+20,80,8,'#263238');LN(c,x0,y,x1,y,'#fff',2,[18,14]);marks.forEach(m=>{LN(c,x0+m*px,y-40,x0+m*px,y+40,'#ffd54f',2);T2(c,AD(m)+' م',x0+m*px,y-54,{fs:13,col:'#ffd54f'})});
+  const x=x0+Math.min(100,car.f(S.t))*px;RR(c,x-44,y-18,44,30,6,car.col);CIR(c,x-34,y+14,7,'#111');CIR(c,x-10,y+14,7,'#111');T2(c,car.n,x0+50,y+60,{fs:14,col:car.col})});
+  T2(c,'الزمن = '+fx(S.t,2)+' ث',W/2,520,{fs:24,col:'#ffd54f'})},
+ ro:()=>{const v=(k)=>{const t=hit[k][100];return t?fx(100/t,2)+' م/ث':'—'};return `السرعة المتوسطة = المسافة الكلية ÷ الزمن الكلي<br>${cars[0].n}: <b>${v(0)}</b> · ${cars[1].n}: <b>${v(1)}</b><br><small>السيارة (أ) سرعتها ثابتة، والسيارة (ب) تتسارع؛ قد تتساوى سرعتاهما المتوسطتان رغم اختلاف حركتيهما.</small>`},
+ table:{cols:['الموقع','زمن (أ)','زمن (ب)']}}}},
+xtgraph:{title:'السرعة المتوسطة واللحظية من منحنى الموضع–الزمن',build(S){S.t1=1;S.t2=4;S.tan=true;const x=t=>0.5*t*t+1;
+ return{ctl:[{t:'range',k:'t1',label:'الزمن ز₁',min:0,max:6,step:.1,fmt:v=>n1(v)+' ث'},{t:'range',k:'t2',label:'الزمن ز₂',min:0,max:6,step:.1,fmt:v=>n1(v)+' ث'},{t:'chk',k:'tan',label:'إظهار المماس عند ز₁ (السرعة اللحظية)'}],
+ draw(c,W,H){sky(c,W,H);const pts=[];for(let t=0;t<=6.01;t+=.1)pts.push([t,x(t)]);const p=PLOT(c,[40,30,W-80,H-60],[0,6],[0,20],[{pts,col:'#4fc3f7'}],'الزمن (ث)','الموضع (م)');
+  const a=[S.t1,x(S.t1)],b=[S.t2,x(S.t2)];LN(c,p.px(a[0]),p.py(a[1]),p.px(b[0]),p.py(b[1]),'#ffb74d',3);CIR(c,p.px(a[0]),p.py(a[1]),7,'#ffb74d');CIR(c,p.px(b[0]),p.py(b[1]),7,'#ffb74d');
+  if(S.tan){const m=S.t1,y0=x(S.t1);LN(c,p.px(S.t1-1.5),p.py(y0-1.5*m),p.px(S.t1+1.5),p.py(y0+1.5*m),'#69f0ae',3,[8,6])}},
+ ro:()=>{const dt=S.t2-S.t1,va=dt?(x(S.t2)-x(S.t1))/dt:NaN;return `<span style="color:#ffb74d">■</span> السرعة المتوسطة بين ز₁ و ز₂ = ميل القاطع = Δس/Δز = <b>${isNaN(va)?'—':n2(va)+' م/ث'}</b><br><span style="color:#69f0ae">■</span> السرعة اللحظية عند ز₁ = ميل المماس = <b>${n2(S.t1)} م/ث</b><br><small>قرّب ز₂ من ز₁ لترى السرعة المتوسطة تقترب من السرعة اللحظية. (المنحنى: س = ٠٫٥ ز² + ١)</small>`}}}},
+accel:{title:'حساب التسارع عمليًا: عربة على مستوى مائل',build(S){S.ang=10;S.t=0;S.run=false;S.rows=[];let last=-1;
+ return{ctl:[{t:'range',k:'ang',label:'زاوية ميل المستوى',min:2,max:30,step:1,fmt:v=>n0(v)+'°'},{t:'btn',label:'أطلق العربة',on:()=>{S.t=0;S.run=true;S.rows=[];last=-1}}],
+ tick(dt){if(!S.run)return;const a=GG*Math.sin(S.ang*D2R);S.a=a;S.t+=dt*.5;const L=2;const d=.5*a*S.t*S.t;if(d>=L){S.run=false;S.t=Math.sqrt(2*L/a)}const k=Math.floor(S.t/.2);if(k>last&&k<=10){last=k;const tt=k*.2;S.rows.push([fx(tt,1),fx(.5*a*tt*tt,3),fx(a*tt,2)])}},
+ draw(c,W,H){sky(c,W,H);const a=S.ang*D2R,x0=120,y0=480,L=760;const x1=x0+L*Math.cos(a),y1=y0-L*Math.sin(a);c.fillStyle='#455a64';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.lineTo(x1,y1);c.closePath();c.fill();
+  const acc=GG*Math.sin(a),d=Math.min(2,.5*acc*S.t*S.t),f=1-d/2;const cx=x0+(x1-x0)*f,cy=y0+(y1-y0)*f;c.save();c.translate(cx,cy);c.rotate(-a);RR(c,-40,-34,80,28,6,'#ff7043');CIR(c,-24,-4,8,'#111');CIR(c,24,-4,8,'#111');c.restore();
+  for(let k=0;k<=10;k++){const tt=k*.2;if(tt>S.t)break;const dd=Math.min(2,.5*acc*tt*tt),ff=1-dd/2;CIR(c,x0+(x1-x0)*ff,y0+(y1-y0)*ff+12,4,'#ffd54f')}
+  T2(c,'نقاط الشريط كل ٠٫٢ ث تتباعد ⇐ السرعة تزداد',W/2,560,{fs:16,col:'#ffd54f'});T2(c,'ز = '+fx(S.t,2)+' ث',W-140,60,{fs:20})},
+ ro:()=>{const a=GG*Math.sin(S.ang*D2R);return `التسارع على المستوى (دون احتكاك) = جـ × جا θ = <b>${n2(a)} م/ث²</b><br>السرعة تزداد بمقدار ثابت كل ثانية ⇐ التسارع ثابت. (طول المستوى ٢ م)`},table:{cols:['الزمن (ث)','الإزاحة (م)','السرعة (م/ث)']}}}},
+motiongraphs:{title:'منحنيات الحركة: الموضع والسرعة والتسارع',build(S){S.mode='acc';S.t=0;S.play=true;const M={rest:['سكون',t=>[10,0,0]],uni:['سرعة ثابتة ٣ م/ث',t=>[3*t,3,0]],acc:['تسارع ثابت ٢ م/ث² من السكون',t=>[t*t,2*t,2]],dec:['تباطؤ: سرعة ابتدائية ٨ م/ث وتسارع −٢ م/ث²',t=>[8*t-t*t,8-2*t,-2]]};
+ return{ctl:[{t:'sel',k:'mode',label:'نوع الحركة',opts:Object.entries(M).map(([k,v])=>[k,v[0]])},{t:'chk',k:'play',label:'تشغيل'},{t:'btn',label:'من البداية',on:()=>S.t=0}],
+ tick(dt){if(S.play)S.t=Math.min(4,S.t+dt*.8);if(S.t>=4&&S.play)S.play=false},
+ draw(c,W,H){sky(c,W,H);const f=M[S.mode][1],[x]=f(S.t);RR(c,40,20,W-80,60,10,'#263238');const px=v=>60+v/20*(W-120);for(let m=0;m<=20;m+=5){LN(c,px(m),70,px(m),80,'#fff',2);TL(c,AD(m),px(m),94,{fs:11})}
+  RR(c,px(x)-20,32,40,26,6,'#ff7043');const pts=[[],[],[]];for(let t=0;t<=S.t+1e-6;t+=.05){const v=f(t);pts[0].push([t,v[0]]);pts[1].push([t,v[1]]);pts[2].push([t,v[2]])}
+  const w=(W-60)/3;PLOT(c,[20,110,w-10,H-130],[0,4],[0,20],[{pts:pts[0],col:'#4fc3f7'}],'ز (ث)','الموضع (م)',{xd:0,yd:0});PLOT(c,[20+w,110,w-10,H-130],[0,4],[-4,10],[{pts:pts[1],col:'#ffb74d'}],'ز (ث)','السرعة (م/ث)',{xd:0,yd:0});PLOT(c,[20+2*w,110,w-10,H-130],[0,4],[-3,3],[{pts:pts[2],col:'#69f0ae'}],'ز (ث)','التسارع (م/ث²)',{xd:0,yd:1})},
+ ro:()=>{const [x,v,a]=M[S.mode][1](S.t);return `ز = ${n1(S.t)} ث · الموضع = <b>${n1(x)} م</b> · السرعة = <b>${n1(v)} م/ث</b> · التسارع = <b>${n1(a)} م/ث²</b><br><small>ميل منحنى (الموضع–الزمن) = السرعة · ميل منحنى (السرعة–الزمن) = التسارع · المساحة تحت منحنى (السرعة–الزمن) = الإزاحة.</small>`}}}},
+freefall:{title:'العلاقة بين تسارع الجاذبية وكتلة الجسم',build(S){S.t=0;S.run=false;S.air=false;S.m1=1;S.m2=5;S.rows=[];let last=-1;
+ return{ctl:[{t:'range',k:'m1',label:'كتلة الكرة الأولى',min:.1,max:10,step:.1,fmt:v=>n1(v)+' كغ'},{t:'range',k:'m2',label:'كتلة الكرة الثانية',min:.1,max:10,step:.1,fmt:v=>n1(v)+' كغ'},{t:'chk',k:'air',label:'مقاومة الهواء (ريشة مقابل كرة)'},{t:'btn',label:'أفلت الجسمين معًا',on:()=>{S.t=0;S.run=true;S.rows=[];last=-1;S.y1=S.y2=0;S.v1=S.v2=0}}],
+ tick(dt){if(!S.run)return;dt=Math.min(dt,.03)*.6;S.t+=dt;const step=(y,v,air)=>{const a=air?GG-1.6*v*v:GG;v+=a*dt;y+=v*dt;return[y,v]};[S.y1,S.v1]=step(S.y1,S.v1,false);[S.y2,S.v2]=step(S.y2,S.v2,S.air);
+  const k=Math.floor(S.t/.1);if(k>last){last=k;S.rows.push([fx(S.t,1),fx(Math.min(5,S.y1),2),fx(Math.min(5,S.y2),2)])}if(S.y1>=5&&S.y2>=5)S.run=false;S.y1=Math.min(S.y1,5);S.y2=Math.min(S.y2,5)},
+ draw(c,W,H){sky(c,W,H);const top=60,sc=90;RR(c,150,top-20,700,20,4,'#78909c');for(let m=0;m<=5;m++){LN(c,120,top+m*sc,140,top+m*sc,'#8fb3bd',2);TL(c,AD(m)+' م',100,top+m*sc,{fs:13})}LN(c,100,top+5*sc+20,900,top+5*sc+20,'#5d4037',6);
+  CIR(c,380,top+(S.y1||0)*sc,10+S.m1*2,'#4fc3f7');T2(c,n1(S.m1)+' كغ',380,top-34,{fs:14,col:'#4fc3f7'});if(S.air){c.save();c.translate(640,top+(S.y2||0)*sc);c.fillStyle='#eceff1';c.beginPath();c.ellipse(0,0,12,30,.4,0,7);c.fill();c.restore();T2(c,'ريشة',640,top-34,{fs:14,col:'#eceff1'})}else{CIR(c,640,top+(S.y2||0)*sc,10+S.m2*2,'#ffb74d');T2(c,n1(S.m2)+' كغ',640,top-34,{fs:14,col:'#ffb74d'})}},
+ ro:()=>S.air?'مع مقاومة الهواء تتأخر الريشة لأن قوة مقاومة الهواء كبيرة بالنسبة لوزنها.':`في غياب مقاومة الهواء يصل الجسمان معًا مهما اختلفت كتلتاهما: تسارع الجاذبية <b>جـ = ٩٫٨ م/ث²</b> لا يعتمد على الكتلة.`,table:{cols:['الزمن (ث)','مسافة الأول (م)','مسافة الثاني (م)']}}}},
+gmeasure:{title:'حساب تسارع الجاذبية الأرضية عمليًا',build(S){S.h=1;S.rows=[];S.t=0;S.run=false;
+ return{ctl:[{t:'range',k:'h',label:'ارتفاع الإسقاط ف',min:.5,max:3,step:.1,fmt:v=>n1(v)+' م'},{t:'btn',label:'أسقط الكرة وقِس الزمن',on:()=>{S.t=0;S.run=true}}],
+ tick(dt){if(!S.run)return;S.t+=dt*.5;const T=Math.sqrt(2*S.h/GG);if(S.t>=T){S.t=T;S.run=false;const g=2*S.h/(T*T);S.rows.push([n1(S.h),fx(T,3),fx(T*T,3),n2(g)])}},
+ draw(c,W,H){sky(c,W,H);const sc=150,top=70;LN(c,300,top,300,top+3*sc,'#8fb3bd',2);for(let m=0;m<=6;m++){LN(c,290,top+m*sc/2,310,top+m*sc/2,'#8fb3bd',2);TL(c,AD(m/2),270,top+m*sc/2,{fs:12})}
+  const y0=top+(3-S.h)*sc;CIR(c,360,y0+.5*GG*S.t*S.t*sc,14,'#ff7043');LN(c,330,y0,420,y0,'#ffd54f',2,[6,4]);LN(c,330,top+3*sc,420,top+3*sc,'#5d4037',6);RR(c,560,180,300,140,14,'#000','#2a6f86');TL(c,S.t.toFixed(3)+' s',710,250,{fs:44,col:'#69f0ae'});T2(c,'مؤقت ضوئي',710,300,{fs:14,col:'#8fb3bd'})},
+ ro:()=>{const g=S.rows.length?S.rows.reduce((a,r)=>a+(+r[3].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.')),0)/S.rows.length:null;return `من معادلة الحركة: ف = ½ جـ ز² ⇐ <b>جـ = ٢ف ÷ ز²</b><br>${g?'متوسط جـ من قراءاتك = <b>'+n2(g)+' م/ث²</b>':'أسقط الكرة من ارتفاعات مختلفة وسجّل الزمن.'}<br><small>مصادر الخطأ في التجربة الحقيقية: زمن رد فعل الطالب، ومقاومة الهواء، ودقة قياس الارتفاع.</small>`},table:{cols:['ف (م)','ز (ث)','ز² (ث²)','جـ (م/ث²)']}}}},
+// ===================================================== قوانين نيوتن
+forces:{title:'القوى المؤثرة في جسم: مخطط الجسم الحر',build(S){S.F=20;S.m=4;S.mu=.2;
+ return{ctl:[{t:'range',k:'F',label:'القوة المؤثرة ق',min:0,max:60,step:1,fmt:v=>n0(v)+' نيوتن'},{t:'range',k:'m',label:'الكتلة',min:1,max:10,step:.5,fmt:v=>n1(v)+' كغ'},{t:'range',k:'mu',label:'معامل الاحتكاك',min:0,max:.6,step:.05,fmt:n2}],
+ draw(c,W,H){sky(c,W,H);const N=S.m*GG,fs=S.mu*N,fr=S.F>fs?fs:S.F,net=S.F-fr;const cx=W/2,cy=330;LN(c,80,cy+60,W-80,cy+60,'#8d6e63',6);RR(c,cx-70,cy-60,140,120,8,'#ffb74d','#ef6c00');
+  const s=2.2;AR2(c,cx,cy,cx+S.F*s+.01,cy,'#ff5252',6);T2(c,'ق = '+n0(S.F),cx+S.F*s+50,cy-16,{col:'#ff8a80'});AR2(c,cx,cy+40,cx-fr*s-.01,cy+40,'#ffd54f',5);T2(c,'الاحتكاك = '+n1(fr),cx-fr*s-70,cy+20,{col:'#ffd54f'});
+  AR2(c,cx,cy,cx,cy+N*s*.5,'#4fc3f7',5);T2(c,'الوزن و = '+n1(N),cx+80,cy+N*s*.5,{col:'#4fc3f7'});AR2(c,cx,cy,cx,cy-N*s*.5,'#69f0ae',5);T2(c,'القوة العمودية = '+n1(N),cx+100,cy-N*s*.5,{col:'#69f0ae'})},
+ ro:()=>{const N=S.m*GG,fs=S.mu*N,net=S.F>fs?S.F-fs:0;return `الوزن = ك × جـ = <b>${n1(N)} نيوتن</b> ويتزن مع القوة العمودية.<br>أقصى احتكاك = م × القوة العمودية = ${n1(fs)} نيوتن<br>القوة المحصلة = <b>${n1(net)} نيوتن</b> ⇐ ${net>0?'التسارع = '+n2(net/S.m)+' م/ث²':'الجسم ساكن (القوى متزنة)'}`}}}},
+spring:{title:'قوة الاسترجاع في النابض (قانون هوك)',build(S){S.k=50;S.m=.2;S.rows=[];
+ return{ctl:[{t:'range',k:'m',label:'الكتلة المعلّقة',min:0,max:1,step:.05,fmt:v=>n2(v)+' كغ'},{t:'range',k:'k',label:'ثابت النابض أ',min:20,max:150,step:5,fmt:v=>n0(v)+' نيوتن/م'},{t:'btn',label:'سجّل القراءة',on:()=>S.rows.push([n2(S.m),n2(S.m*GG),fx(S.m*GG/S.k*100,1)])},{t:'btn',label:'امسح الجدول',on:()=>S.rows=[]}],
+ draw(c,W,H){sky(c,W,H);const F=S.m*GG,x=F/S.k,top=70,L0=150,ext=x*600;RR(c,170,top-20,160,20,4,'#78909c');c.strokeStyle='#cfd8dc';c.lineWidth=3;c.beginPath();const L=L0+ext;for(let i=0;i<=24;i++){const y=top+i*L/24,xx=250+(i%2?18:-18)*(i>0&&i<24?1:0);i?c.lineTo(xx,y):c.moveTo(250,y)}c.stroke();
+  RR(c,220,top+L,60,40+S.m*40,6,'#ffb74d');T2(c,n2(S.m)+' كغ',250,top+L+20+S.m*20,{fs:13,col:'#3e2723'});LN(c,330,top+L0,380,top+L0,'#8fb3bd',2,[4,4]);LN(c,330,top+L,380,top+L,'#ff7043',2);T2(c,'س = '+fx(x*100,1)+' سم',440,top+(L0+L)/2,{col:'#ff8a65'});
+  PLOT(c,[540,60,420,360],[0,10],[0,0.5],[{pts:S.rows.map(r=>[+r[1].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.'),(+r[2].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.'))/100]),col:'#69f0ae',dots:true}],'القوة (نيوتن)','الاستطالة (م)',{xd:0,yd:2})},
+ ro:()=>`قانون هوك: <b>ق = أ × س</b> · القوة = ${n2(S.m*GG)} نيوتن · الاستطالة = <b>${fx(S.m*GG/S.k*100,1)} سم</b><br>الاستطالة تتناسب طرديًا مع القوة (المنحنى خط مستقيم ميله ١/أ).`,table:{cols:['الكتلة (كغ)','القوة (نيوتن)','الاستطالة (سم)']}}}},
+inertia:{title:'القصور الذاتي: القطعة النقدية والبطاقة',build(S){S.fast=true;S.t=0;S.run=false;
+ return{ctl:[{t:'sel',k:'fast',label:'طريقة سحب البطاقة',opts:[[true,'سحب سريع (نقرة قوية)'],[false,'سحب بطيء']]},{t:'btn',label:'اسحب البطاقة',on:()=>{S.t=0;S.run=true}}],
+ tick(dt){if(S.run){S.t+=dt;if(S.t>2.5)S.run=false}},
+ draw(c,W,H){sky(c,W,H);const fast=S.fast===true||S.fast==='true';const cx=W/2,cy=300;RR(c,cx-70,cy+10,140,150,10,'rgba(255,255,255,.15)','#b0bec5');
+  const t=S.t;let cardX=cx-120,coinX=cx,coinY=cy-10;if(t>0){if(fast){cardX=cx-120+Math.min(1,t/.15)*500;const tf=Math.max(0,t-.15);coinY=Math.min(cy+130,cy-10+.5*2000*tf*tf)}else{const f=Math.min(1,t/1.6);cardX=cx-120+f*500;coinX=cx+f*500;if(f>=1){coinY=Math.min(cy+80,cy-10+(t-1.6)*600)}}}
+  RR(c,cardX,cy-4,240,10,3,'#ef5350');CIR(c,coinX,coinY,16,'#ffd54f','#ff8f00',3)},
+ ro:()=>(S.fast===true||S.fast==='true')?'عند السحب السريع تبقى القطعة النقدية مكانها (تميل للحفاظ على حالة السكون) ثم تسقط في الكأس: هذا هو <b>القصور الذاتي</b> — القانون الأول لنيوتن.':'عند السحب البطيء يؤثر الاحتكاك وقتًا كافيًا فتتحرك القطعة النقدية مع البطاقة.'}}},
+newton2:{title:'العلاقة بين القوة والتسارع (القانون الثاني لنيوتن)',build(S){S.M=1;S.m=.1;S.t=0;S.run=false;S.rows=[];
+ return{ctl:[{t:'range',k:'m',label:'الكتلة المعلّقة (القوة المسبّبة)',min:.02,max:.5,step:.02,fmt:v=>n2(v)+' كغ'},{t:'range',k:'M',label:'كتلة العربة',min:.5,max:3,step:.1,fmt:v=>n1(v)+' كغ'},{t:'btn',label:'أطلق وسجّل',on:()=>{S.t=0;S.run=true}}],
+ tick(dt){if(!S.run)return;const a=S.m*GG/(S.M+S.m);S.t+=dt*.6;if(.5*a*S.t*S.t>=1){S.run=false;S.rows.push([n2(S.m*GG),n1(S.M+S.m),n2(a)])}},
+ draw(c,W,H){sky(c,W,H);const a=S.m*GG/(S.M+S.m),d=Math.min(1,.5*a*S.t*S.t),y=260;RR(c,80,y,760,16,4,'#78909c');CIR(c,850,y,18,'#b0bec5');const x=120+d*600;RR(c,x,y-50,110,50,8,'#4fc3f7');CIR(c,x+25,y,10,'#111');CIR(c,x+85,y,10,'#111');
+  LN(c,x+110,y-25,850,y-25,'#eceff1',2);LN(c,868,y,868,y+80+d*600*.5,'#eceff1',2);RR(c,848,y+80+d*300,40,30+S.m*80,6,'#ffb74d');
+  PLOT(c,[120,330,520,260],[0,5],[0,4],[{pts:S.rows.map(r=>r.map(v=>+v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.'))).map(r=>[r[0],r[2]]),col:'#69f0ae',dots:true}],'القوة المحصلة (نيوتن)','التسارع (م/ث²)',{xd:1,yd:1})},
+ ro:()=>{const a=S.m*GG/(S.M+S.m);return `القوة المسببة = وزن الكتلة المعلّقة = ${n2(S.m*GG)} نيوتن<br>التسارع = ق ÷ ك<sub>كلية</sub> = <b>${n2(a)} م/ث²</b><br><small>ثبّت كتلة العربة وغيّر القوة: التسارع يتناسب طرديًا مع القوة (ق = ك × ت).</small>`},table:{cols:['القوة (نيوتن)','الكتلة الكلية (كغ)','التسارع (م/ث²)']}}}},
+action:{title:'قوتا الفعل ورد الفعل (القانون الثالث لنيوتن)',build(S){S.m1=50;S.m2=70;S.F=140;S.t=0;S.run=false;
+ return{ctl:[{t:'range',k:'m1',label:'كتلة المتزلّج الأول',min:20,max:100,step:5,fmt:v=>n0(v)+' كغ'},{t:'range',k:'m2',label:'كتلة المتزلّج الثاني',min:20,max:100,step:5,fmt:v=>n0(v)+' كغ'},{t:'range',k:'F',label:'قوة الدفع (لمدة ٠٫٥ ث)',min:20,max:300,step:10,fmt:v=>n0(v)+' نيوتن'},{t:'btn',label:'تدافعا',on:()=>{S.t=0;S.run=true}}],
+ tick(dt){if(S.run){S.t+=dt*.7;if(S.t>4)S.run=false}},
+ draw(c,W,H){sky(c,W,H);const v1=S.F*.5/S.m1,v2=S.F*.5/S.m2,t=S.t,d1=v1*Math.max(0,t-.25)*60,d2=v2*Math.max(0,t-.25)*60;LN(c,40,420,W-40,420,'#b3e5fc',4);
+  const x1=W/2-40-d1,x2=W/2+40+d2;[[x1,S.m1,'#4fc3f7'],[x2,S.m2,'#ffb74d']].forEach(([x,m,col])=>{const h=60+m;RR(c,x-18,420-h,36,h,10,col);CIR(c,x,420-h-18,16,'#ffcc80')});
+  if(t<.6){AR2(c,W/2-20,330,W/2-20-S.F*.5,330,'#ff5252',5);AR2(c,W/2+20,330,W/2+20+S.F*.5,330,'#ff5252',5);T2(c,'ق₁ = '+n0(S.F),W/2-120,300,{col:'#ff8a80'});T2(c,'ق₂ = '+n0(S.F),W/2+120,300,{col:'#ff8a80'})}},
+ ro:()=>{const v1=S.F*.5/S.m1,v2=S.F*.5/S.m2;return `القوتان متساويتان مقدارًا <b>(${n0(S.F)} نيوتن)</b> ومتعاكستان اتجاهًا، وتؤثران في جسمين مختلفين.<br>سرعة الأول = <b>${n2(v1)} م/ث</b> · سرعة الثاني = <b>${n2(v2)} م/ث</b> — الأخف يكتسب سرعة أكبر.`}}}},
+// ===================================================== الموائع
+jets:{title:'ضغط الماء والعمق: ثقوب الوعاء',build(S){S.cap=false;S.lvl=100;
+ return{ctl:[{t:'range',k:'lvl',label:'ارتفاع الماء في الوعاء',min:40,max:100,step:1,fmt:v=>n0(v)+'٪'},{t:'chk',k:'cap',label:'إغلاق فوهة الوعاء العلوية'}],
+ draw(c,W,H,t){sky(c,W,H);const x0=300,top=80,bot=480,lv=bot-(bot-top)*S.lvl/100;RR(c,x0-120,top,240,bot-top,10,'rgba(255,255,255,.08)','#b0bec5',3);c.fillStyle='rgba(41,182,246,.55)';c.fillRect(x0-117,lv,234,bot-lv-3);
+  [170,290,410].forEach((hy,k)=>{const depth=hy-lv;CIR(c,x0+120,hy,6,'#0b1d24');if(depth>0&&!S.cap){const v=Math.sqrt(2*GG*depth/300),R=v*v/GG*300*0+Math.sqrt(depth*(bot+20-hy))*2;c.strokeStyle='#4fc3f7';c.lineWidth=6-k;c.beginPath();for(let i=0;i<=30;i++){const s=i/30,x=x0+120+R*s,y=hy+(bot+20-hy)*s*s;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();T2(c,'عمق '+n0(depth/3.2)+' سم',x0-200,hy,{fs:14})}else T2(c,depth>0?'لا يخرج الماء':'',x0-200,hy,{fs:14,col:'#ff8a80'})});LN(c,40,bot+20,W-40,bot+20,'#5d4037',5)},
+ ro:()=>S.cap?'عند إغلاق الفوهة يقلّ ضغط الهواء فوق الماء فيتوقف خروج الماء تقريبًا: الضغط الجوي يؤثر في السوائل.':'يندفع الماء من الثقب الأعمق لمسافة أكبر ⇐ <b>ضغط السائل يزداد بزيادة العمق</b>.'}}},
+depth:{title:'ضغط السائل: العمق والكثافة (مانومتر)',build(S){S.h=10;S.liq='w';S.rows=[];
+ return{ctl:[{t:'range',k:'h',label:'عمق المجس تحت السطح',min:0,max:30,step:1,fmt:v=>n0(v)+' سم'},{t:'sel',k:'liq',label:'السائل',opts:Object.entries(LIQ).filter(([k])=>k!=='m').map(([k,v])=>[k,v[0]+' ('+AD(v[1])+' كغ/م³)'])},{t:'btn',label:'سجّل القراءة',on:()=>S.rows.push([LIQ[S.liq][0],n0(S.h),n0(LIQ[S.liq][1]*GG*S.h/100)])}],
+ draw(c,W,H){sky(c,W,H);const L=LIQ[S.liq],top=120,sc=10;RR(c,120,top-20,300,380,10,'rgba(255,255,255,.08)','#b0bec5',3);c.fillStyle=L[2]+'99';c.fillRect(123,top,294,357);
+  const py=top+S.h*sc;LN(c,270,40,270,py,'#cfd8dc',4);CIR(c,270,py,16,'#eceff1','#90a4ae',3);for(let m=0;m<=30;m+=5){LN(c,420,top+m*sc,440,top+m*sc,'#8fb3bd',2);TL(c,AD(m),460,top+m*sc,{fs:12})}
+  const P=L[1]*GG*S.h/100,dh=P/(1000*GG)*100*6;LN(c,270,40,640,40,'#cfd8dc',4);c.strokeStyle='#cfd8dc';c.lineWidth=4;c.beginPath();c.moveTo(640,40);c.lineTo(640,420);c.lineTo(760,420);c.lineTo(760,120);c.stroke();
+  c.fillStyle='rgba(239,83,80,.75)';c.fillRect(643,300+dh/2,114,117-dh/2);c.fillRect(643,300+dh/2,10,0);c.fillRect(643,300+dh/2,0,0);c.fillRect(643,300+dh/2,0,0);c.fillRect(643,300+dh/2,0,0);
+  c.fillStyle='rgba(239,83,80,.75)';c.fillRect(643,300+dh/2,0,0);c.fillRect(643,300+dh/2,10,120-dh/2);c.fillRect(747,300-dh/2,10,120+dh/2);c.fillRect(643,410,114,10);T2(c,'فرق الارتفاع = '+fx(dh/6,1)+' سم ماء',700,470,{fs:15,col:'#ff8a80'})},
+ ro:()=>{const L=LIQ[S.liq];return `ضغط السائل = ρ × جـ × ف = ${AD(L[1])} × ٩٫٨ × ${fx(S.h/100,2)} = <b>${n0(L[1]*GG*S.h/100)} باسكال</b><br>يزداد ضغط السائل بزيادة العمق وبزيادة كثافة السائل.`},table:{cols:['السائل','العمق (سم)','الضغط (باسكال)']}}}},
+barometer:{title:'الضغط الجوي: باروميتر تورشيلي',build(S){S.alt=0;
+ return{ctl:[{t:'range',k:'alt',label:'الارتفاع عن سطح البحر',min:-400,max:3000,step:50,fmt:v=>n0(v)+' م'},{t:'btn',label:'البحر الميت (−٤٢٠ م تقريبًا)',on:()=>S.alt=-400},{t:'btn',label:'سطح البحر',on:()=>S.alt=0},{t:'btn',label:'القدس (~٨٠٠ م)',on:()=>S.alt=800}],
+ draw(c,W,H){sky(c,W,H);const P=101325*Math.exp(-S.alt/8400),h=P/(13600*GG);const x=400,base=500,sc=550;RR(c,x-160,base-40,320,60,10,'rgba(176,190,197,.6)','#b0bec5',2);RR(c,x-14,base-sc*0.95,28,sc*0.95+10,6,'rgba(255,255,255,.08)','#cfd8dc',2);c.fillStyle='#b0bec5';c.fillRect(x-11,base-h*sc,22,h*sc);
+  T2(c,'فراغ (فراغ تورشيلي)',x+120,base-sc*.9,{fs:14});T2(c,'ارتفاع الزئبق = '+fx(h*100,1)+' سم',x+150,base-h*sc,{fs:16,col:'#ffd54f'});LN(c,x+20,base-h*sc,x+60,base-h*sc,'#ffd54f',2)},
+ ro:()=>{const P=101325*Math.exp(-S.alt/8400),h=P/(13600*GG);return `الضغط الجوي ≈ <b>${n0(P/1000*10)/10||fx(P/1000,1)} كيلوباسكال</b> · عمود الزئبق = <b>${fx(h*100,1)} سم</b><br>ض<sub>جو</sub> = ρ<sub>زئبق</sub> × جـ × ف · يقلّ الضغط الجوي بالارتفاع عن سطح البحر.<br><small>الضغط هنا من نموذج تقريبي للغلاف الجوي.</small>`}}}},
+dam:{title:'ضغط السائل على جدار السد',build(S){S.h=60;
+ return{ctl:[{t:'range',k:'h',label:'عمق الماء أمام السد',min:10,max:110,step:1,fmt:v=>n0(v)+' م'}],
+ draw(c,W,H){sky(c,W,H);const base=520,sc=4;c.fillStyle='#78909c';c.beginPath();c.moveTo(560,base);c.lineTo(620,base-460);c.lineTo(660,base-460);c.lineTo(800,base);c.fill();c.fillStyle='rgba(41,182,246,.55)';c.fillRect(60,base-S.h*sc,560+ (S.h*sc)*60/460-((S.h*sc)*60/460),S.h*sc);
+  for(let d=10;d<=S.h;d+=10){const y=base-S.h*sc+d*sc,L=d*1.3;AR2(c,560-L+ (S.h*sc-(base-y))*0,y,560+(460-(base-y))*60/460*0,y,'#ff5252',3,10);T2(c,n0(1000*GG*d/1000)+' كباسكال',470-L,y-8,{fs:11,col:'#ff8a80'})}LN(c,40,base,W-40,base,'#5d4037',6)},
+ ro:()=>`الضغط عند قاع السد = ρ جـ ف = <b>${n0(1000*GG*S.h/1000)} كيلوباسكال</b><br>يزداد الضغط مع العمق، لذلك تُبنى قاعدة السد أعرض وأسمك من قمته.`}}},
+hydrometer:{title:'قياس كثافة السوائل: الهيدروميتر',build(S){S.liq='w';
+ return{ctl:[{t:'sel',k:'liq',label:'السائل',opts:Object.entries(LIQ).filter(([k])=>k!=='m').map(([k,v])=>[k,v[0]])}],
+ draw(c,W,H){sky(c,W,H);const L=LIQ[S.liq],x=W/2,top=120,bot=520;RR(c,x-110,top,220,bot-top,10,'rgba(255,255,255,.08)','#b0bec5',3);c.fillStyle=L[2]+'88';c.fillRect(x-107,top+40,214,bot-top-43);
+  const V=1.25e-4,mass=.1,sub=mass/L[1],stemA=2e-5;const depth=(sub-.8e-4)/stemA;const yTop=top+40-120+depth*1000*0.9;
+  RR(c,x-26,yTop+150,52,120,24,'#eceff1','#90a4ae');RR(c,x-8,yTop-20,16,175,4,'#eceff1','#90a4ae');for(let i=0;i<8;i++){LN(c,x-8,yTop+i*20,x+2,yTop+i*20,'#455a64',1.5)}LN(c,x-60,top+40,x+60,top+40,'#ffd54f',2,[6,4])},
+ ro:()=>{const L=LIQ[S.liq];return `كثافة ${L[0]} = <b>${AD(L[1])} كغ/م³</b><br>الهيدروميتر يطفو، فيغوص في السائل الأقل كثافة أكثر؛ ويُقرأ التدريج عند سطح السائل.`}}}},
+// ===================================================== الحرارة
+heatqty:{title:'التمييز بين درجة الحرارة وكمية الحرارة',build(S){S.m1=.2;S.m2=.6;S.T=60;
+ return{ctl:[{t:'range',k:'m1',label:'كتلة الماء في الكأس الأول',min:.1,max:1,step:.05,fmt:v=>n2(v)+' كغ'},{t:'range',k:'m2',label:'كتلة الماء في الكأس الثاني',min:.1,max:1,step:.05,fmt:v=>n2(v)+' كغ'},{t:'range',k:'T',label:'درجة الحرارة النهائية لكليهما',min:30,max:90,step:1,fmt:v=>n0(v)+' °س'}],
+ draw(c,W,H){sky(c,W,H);[[280,S.m1],[700,S.m2]].forEach(([x,m],k)=>{const h=m*300;RR(c,x-90,170,180,320,10,'rgba(255,255,255,.08)','#b0bec5',3);c.fillStyle='rgba(239,83,80,.5)';c.fillRect(x-87,487-h,174,h);RR(c,x+100,160,14,300,7,'#eceff1');c.fillStyle='#e53935';const th=(S.T-20)/80*280;c.fillRect(x+103,457-th,8,th);
+  T2(c,n0(S.T)+' °س',x+108,140,{fs:16});T2(c,'Q = '+n1(m*4186*(S.T-20)/1000)+' كيلوجول',x,530,{fs:18,col:'#ffd54f'})})},
+ ro:()=>`للكأسين درجة الحرارة نفسها (${n0(S.T)} °س) لكن كمية الحرارة التي اكتسبها الكأس الأكبر كتلة أكبر.<br><b>Q = ك × ح<sub>ن</sub> × Δد</b> (بدءًا من ٢٠ °س) — درجة الحرارة تقيس متوسط طاقة الجسيمات، وكمية الحرارة طاقة منتقلة.`}}},
+specheat:{title:'السعة الحرارية والحرارة النوعية',build(S){S.mat='w';S.m=.5;S.P=500;S.t=0;S.run=false;S.rows=[];let last=-1;
+ return{ctl:[{t:'sel',k:'mat',label:'المادة',opts:Object.entries(MATS).map(([k,v])=>[k,v[0]+' ('+AD(v[1])+' جول/كغ·°س)'])},{t:'range',k:'m',label:'الكتلة',min:.1,max:2,step:.1,fmt:v=>n1(v)+' كغ'},{t:'range',k:'P',label:'قدرة المسخّن',min:100,max:1000,step:50,fmt:v=>n0(v)+' واط'},{t:'btn',label:'سخّن ٥ دقائق',on:()=>{S.t=0;S.run=true;S.rows=[];last=-1}}],
+ tick(dt){if(!S.run)return;S.t+=dt*40;const k=Math.floor(S.t/60);if(k>last){last=k;const Q=S.P*k*60;S.rows.push([AD(k),n1(Q/1000),n1(20+Q/(S.m*MATS[S.mat][1]))])}if(S.t>=300)S.run=false},
+ draw(c,W,H){sky(c,W,H);const M=MATS[S.mat],T=20+S.P*S.t/(S.m*M[1]);RR(c,140,200,200,240,10,M[2]+'66','#b0bec5',3);RR(c,180,450,120,30,6,'#ff7043');T2(c,'مسخّن '+n0(S.P)+' واط',240,500,{fs:14});T2(c,n1(Math.min(T,999))+' °س',240,160,{fs:26,col:'#ffd54f'});
+  const pts=[];for(let s=0;s<=S.t;s+=5)pts.push([s/60,20+S.P*s/(S.m*M[1])]);PLOT(c,[440,60,520,460],[0,5],[0,120],[{pts,col:M[2]}],'الزمن (دقيقة)','درجة الحرارة (°س)',{xd:0,yd:0})},
+ ro:()=>{const M=MATS[S.mat];return `السعة الحرارية = ك × ح<sub>ن</sub> = <b>${n0(S.m*M[1])} جول/°س</b><br>Q = ك ح<sub>ن</sub> Δد ⇐ كلما كانت الحرارة النوعية أكبر ارتفعت درجة الحرارة أبطأ (الماء أبطأ المواد هنا).`},table:{cols:['الزمن (دقيقة)','Q (كيلوجول)','د (°س)']}}}},
+mixing:{title:'الاتزان الحراري: خلط ماء ساخن بماء بارد',build(S){S.m1=.3;S.T1=80;S.m2=.5;S.T2=20;S.t=0;S.play=true;
+ return{ctl:[{t:'range',k:'m1',label:'كتلة الماء الساخن',min:.1,max:1,step:.05,fmt:v=>n2(v)+' كغ'},{t:'range',k:'T1',label:'درجة حرارة الساخن',min:40,max:100,step:1,fmt:v=>n0(v)+' °س'},{t:'range',k:'m2',label:'كتلة الماء البارد',min:.1,max:1,step:.05,fmt:v=>n2(v)+' كغ'},{t:'range',k:'T2',label:'درجة حرارة البارد',min:0,max:40,step:1,fmt:v=>n0(v)+' °س'},{t:'btn',label:'اخلط من جديد',on:()=>S.t=0},{t:'chk',k:'play',label:'تشغيل'}],
+ tick(dt){if(S.play)S.t=Math.min(10,S.t+dt*1.5)},
+ draw(c,W,H){sky(c,W,H);const Tf=(S.m1*S.T1+S.m2*S.T2)/(S.m1+S.m2),k=1-Math.exp(-S.t*.6),Th=S.T1+(Tf-S.T1)*k,Tc=S.T2+(Tf-S.T2)*k;
+  RR(c,120,180,300,280,10,'rgba(255,255,255,.06)','#b0bec5',3);c.fillStyle=`rgba(239,83,80,${.3+.4*(Th-Tf)/(S.T1-Tf+1e-6)})`;c.fillRect(123,240,147,217);c.fillStyle=`rgba(41,182,246,${.3+.4*(Tf-Tc)/(Tf-S.T2+1e-6)})`;c.fillRect(270,240,147,217);LN(c,270,240,270,457,'#cfd8dc',2,[6,4]);
+  T2(c,n1(Th)+' °س',196,215,{col:'#ff8a80'});T2(c,n1(Tc)+' °س',343,215,{col:'#80d8ff'});const p1=[],p2=[];for(let s=0;s<=S.t;s+=.1){const q=1-Math.exp(-s*.6);p1.push([s,S.T1+(Tf-S.T1)*q]);p2.push([s,S.T2+(Tf-S.T2)*q])}
+  PLOT(c,[480,60,480,460],[0,10],[0,100],[{pts:p1,col:'#ef5350'},{pts:p2,col:'#29b6f6'}],'الزمن','درجة الحرارة (°س)',{xd:0,yd:0})},
+ ro:()=>{const Tf=(S.m1*S.T1+S.m2*S.T2)/(S.m1+S.m2);return `الحرارة المفقودة من الساخن = الحرارة المكتسبة للبارد<br>ك₁ ح (د₁ − د<sub>خ</sub>) = ك₂ ح (د<sub>خ</sub> − د₂) ⇐ <b>د<sub>خليط</sub> = ${n1(Tf)} °س</b><br>تنتقل الحرارة من الأسخن إلى الأبرد حتى تتساوى درجتا حرارتهما (الاتزان الحراري).`}}}},
+heatcurve:{title:'منحنى التسخين: الحرارة الكامنة للانصهار والتصعيد',build(S){S.m=.1;S.Q=0;S.play=false;const ci=2100,cw=4186,cs=2010,Lf=334000,Lv=2260000;
+ const seg=m=>{const a=m*ci*20,b=a+m*Lf,c2=b+m*cw*100,d=c2+m*Lv,e=d+m*cs*20;return[a,b,c2,d,e]};const T=(Q,m)=>{const [a,b,c2,d,e]=seg(m);if(Q<a)return -20+Q/(m*ci);if(Q<b)return 0;if(Q<c2)return (Q-b)/(m*cw);if(Q<d)return 100;return 100+(Q-d)/(m*cs)};
+ const st=(Q,m)=>{const [a,b,c2,d]=seg(m);return Q<a?'تسخين الجليد (صلب)':Q<b?'انصهار: جليد + ماء — درجة الحرارة ثابتة':Q<c2?'تسخين الماء (سائل)':Q<d?'غليان (تصعيد): ماء + بخار — درجة الحرارة ثابتة':'تسخين البخار (غاز)'};S._T=T;S._st=st;S._seg=seg;
+ return{steps:5,step(i){const s=seg(S.m);S.Q=[s[0],s[1],s[2],s[3],s[4]][i]},ctl:[{t:'range',k:'Q',label:'كمية الحرارة المكتسبة',min:0,max:320000,step:500,fmt:v=>n1(v/1000)+' كيلوجول'},{t:'chk',k:'play',label:'تسخين مستمر'},{t:'range',k:'m',label:'كتلة الجليد',min:.05,max:.1,step:.01,fmt:v=>n2(v)+' كغ'}],
+ tick(dt){const e=seg(S.m)[4];if(S.play)S.Q=Math.min(e,S.Q+dt*30000);S.Q=Math.min(S.Q,e)},
+ draw(c,W,H){sky(c,W,H);const e=seg(S.m)[4],pts=[];for(let q=0;q<=S.Q;q+=e/300)pts.push([q/1000,T(q,S.m)]);pts.push([S.Q/1000,T(S.Q,S.m)]);PLOT(c,[30,30,W-60,H-60],[0,Math.ceil(e/1000/50)*50],[-30,130],[{pts,col:'#ff7043'}],'كمية الحرارة (كيلوجول)','درجة الحرارة (°س)',{xd:0,yd:0})},
+ ro:()=>`المرحلة: <b>${st(S.Q,S.m)}</b> · د = <b>${n1(T(S.Q,S.m))} °س</b><br><small>أثناء تغيّر الحالة تُستهلك الحرارة في تغيير الحالة لا في رفع درجة الحرارة (الحرارة الكامنة): انصهار الجليد ٣٣٤ كيلوجول/كغ، وتصعيد الماء ٢٢٦٠ كيلوجول/كغ.</small>`}}},
+linexp:{title:'العوامل التي يعتمد عليها التمدد الطولي',build(S){S.L0=1;S.dT=50;S.mat='al';S.rows=[];const A={al:['ألمنيوم',24e-6],cu:['نحاس',17e-6],fe:['حديد',12e-6]};
+ return{ctl:[{t:'range',k:'L0',label:'الطول الأصلي',min:.5,max:2,step:.1,fmt:v=>n1(v)+' م'},{t:'range',k:'dT',label:'التغير في درجة الحرارة',min:0,max:100,step:5,fmt:v=>n0(v)+' °س'},{t:'sel',k:'mat',label:'المادة',opts:Object.entries(A).map(([k,v])=>[k,v[0]])},{t:'btn',label:'سجّل القراءة',on:()=>S.rows.push([A[S.mat][0],n1(S.L0),n0(S.dT),n2(A[S.mat][1]*S.L0*S.dT*1000)])}],
+ draw(c,W,H){sky(c,W,H);const a=A[S.mat][1],dL=a*S.L0*S.dT*1000,len=S.L0*350;RR(c,80,280,len,30,6,'#b0bec5');RR(c,80+len,280,dL*60,30,4,'#ff7043');RR(c,60,240,20,110,4,'#5d4037');
+  const dx=80+len+dL*60;CIR(c,dx+90,295,60,'#eceff1','#90a4ae',4);const ang=-Math.PI/2+dL/2*Math.PI*2;AR2(c,dx+90,295,dx+90+48*Math.cos(ang),295+48*Math.sin(ang),'#e53935',3,8);LN(c,dx,295,dx+30,295,'#90a4ae',4);T2(c,'مقياس الإزاحة',dx+90,375,{fs:13});
+  for(let i=0;i<8;i++)T2(c,'🔥',100+i*len/8,350,{fs:20});T2(c,'ΔL = '+n2(dL)+' ملم',W/2,470,{fs:26,col:'#ffd54f'})},
+ ro:()=>`<b>ΔL = α L₀ ΔT</b> = ${fx(A[S.mat][1]*1e6,0)}×10⁻⁶ × ${n1(S.L0)} × ${n0(S.dT)} = <b>${n2(A[S.mat][1]*S.L0*S.dT*1000)} ملم</b><br>التمدد الطولي يتناسب طرديًا مع الطول الأصلي ومع التغير في درجة الحرارة، ويعتمد على نوع المادة.`,table:{cols:['المادة','L₀ (م)','ΔT (°س)','ΔL (ملم)']}}}},
+liqexp:{title:'تمدد السوائل: دورق وأنبوب شعري',build(S){S.liq='w';S.t=0;S.run=false;const B={w:['ماء',2.1e-4],a:['كحول',1.1e-3],o:['زيت',7e-4]};
+ return{ctl:[{t:'sel',k:'liq',label:'السائل',opts:Object.entries(B).map(([k,v])=>[k,v[0]])},{t:'btn',label:'ضع الدورق في ماء ساخن',on:()=>{S.t=0;S.run=true}}],
+ tick(dt){if(S.run){S.t=Math.min(6,S.t+dt)}},
+ draw(c,W,H){sky(c,W,H);const b=B[S.liq][1],glass=-0.9*(1-Math.exp(-S.t*3))*25,liq=(1-Math.exp(-S.t*.6))*b*40000*S.run;const lvl=300-(glass*0+ (liq+glass));
+  RR(c,140,330,420,190,10,'rgba(239,83,80,'+(S.run?.35:.1)+')','#b0bec5',2);c.fillStyle='rgba(41,182,246,.5)';c.beginPath();c.arc(350,420,80,0,7);c.fill();RR(c,342,120,16,240,6,'rgba(255,255,255,.1)','#cfd8dc',2);c.fillStyle='#29b6f6';c.fillRect(345,lvl,10,340-lvl);
+  LN(c,320,300,380,300,'#ffd54f',2,[5,4]);T2(c,'المستوى الأصلي',440,300,{fs:13,col:'#ffd54f'});T2(c,S.t<.6&&S.run?'ينخفض المستوى قليلًا أولًا (تمدد الزجاج)':S.run?'ثم يرتفع (تمدد السائل أكبر)':'',W/2,560,{fs:16})},
+ ro:()=>`ينخفض مستوى السائل قليلًا في البداية لأن الزجاج يسخن ويتمدد أولًا، ثم يرتفع لأن تمدد السائل أكبر من تمدد الزجاج.<br>معامل التمدد الحجمي لـ${B[S.liq][0]} ≈ <b>${fx(B[S.liq][1]*1e4,1)}×10⁻⁴ /°س</b>`}}},
+tempscales:{title:'تدريجات درجة الحرارة',build(S){S.C=25;
+ return{ctl:[{t:'range',k:'C',label:'درجة الحرارة',min:-50,max:120,step:1,fmt:v=>n0(v)+' °س'},{t:'btn',label:'تجمّد الماء',on:()=>S.C=0},{t:'btn',label:'جسم الإنسان',on:()=>S.C=37},{t:'btn',label:'غليان الماء',on:()=>S.C=100},{t:'btn',label:'−٤٠ (تتساوى س و ف)',on:()=>S.C=-40}],
+ draw(c,W,H){sky(c,W,H);const sc=[['سيلسيوس °س',S.C,-50,120,'#4fc3f7'],['فهرنهايت °ف',S.C*9/5+32,-58,248,'#ffb74d'],['كلفن K',S.C+273,223,393,'#69f0ae']];
+  sc.forEach(([n,v,lo,hi,col],k)=>{const x=220+k*280,top=90,bot=480;RR(c,x-14,top,28,bot-top,14,'#eceff1');CIR(c,x,bot+10,26,'#e53935');const h=(v-lo)/(hi-lo)*(bot-top);c.fillStyle='#e53935';c.fillRect(x-7,bot-h,14,h+10);
+   for(let i=0;i<=6;i++){const y=bot-i*(bot-top)/6;LN(c,x+16,y,x+30,y,'#8fb3bd',2);TL(c,AD(Math.round(lo+i*(hi-lo)/6)),x+54,y,{fs:12})}T2(c,n,x,top-34,{col});T2(c,n1(v),x,bot+60,{fs:26,col})})},
+ ro:()=>`ف = (٩/٥) س + ٣٢ = <b>${n1(S.C*9/5+32)} °ف</b><br>K = س + ٢٧٣ = <b>${n0(S.C+273)} K</b>`}}},
+brownian:{title:'الحركة البراونية',build(S){S.T=300;const N=140,ps=[];let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<N;i++)ps.push({x:r()*1000,y:r()*620,vx:r()-.5,vy:r()-.5});const big={x:500,y:310,vx:0,vy:0},trail=[];S.show=true;
+ return{ctl:[{t:'range',k:'T',label:'درجة الحرارة',min:100,max:900,step:10,fmt:v=>n0(v)+' K'},{t:'chk',k:'show',label:'إظهار جزيئات الماء (غير مرئية في الحقيقة)'},{t:'btn',label:'امسح المسار',on:()=>trail.length=0}],
+ tick(dt){dt=Math.min(dt,.04);const sp=260*Math.sqrt(S.T/300);for(const p of ps){p.x+=p.vx*sp*dt;p.y+=p.vy*sp*dt;if(p.x<0||p.x>1000)p.vx*=-1;if(p.y<0||p.y>620)p.vy*=-1;const dx=p.x-big.x,dy=p.y-big.y;if(dx*dx+dy*dy<30*30){big.vx-=p.vx*.06*Math.sqrt(S.T/300);big.vy-=p.vy*.06*Math.sqrt(S.T/300);p.vx*=-1;p.vy*=-1}}
+  big.x+=big.vx*dt*60;big.y+=big.vy*dt*60;big.vx*=.96;big.vy*=.96;big.x=Math.max(60,Math.min(940,big.x));big.y=Math.max(60,Math.min(560,big.y));trail.push([big.x,big.y]);if(trail.length>900)trail.shift()},
+ draw(c,W,H){sky(c,W,H,'#0d2a33','#07161c');if(S.show)for(const p of ps)CIR(c,p.x,p.y,4,'#4fc3f7');c.strokeStyle='#ffd54f';c.lineWidth=2;c.beginPath();trail.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();CIR(c,big.x,big.y,24,'#ffb74d','#ef6c00',3);T2(c,'حبة لقاح',big.x,big.y-38,{fs:14,col:'#ffe0b2'})},
+ ro:()=>'تتحرك حبة اللقاح حركة عشوائية متعرّجة بسبب تصادم جزيئات الماء غير المرئية بها من جميع الجهات بشكل غير متساوٍ.<br>كلما ارتفعت درجة الحرارة زادت سرعة الجزيئات وزادت الحركة البراونية — دليل على نظرية الحركة الجزيئية.'}}},
+gaslaw:{title:'قوانين الغازات: بويل وشارل وغاي–لوساك',build(S){S.law='boyle';S.V=60;S.T=300;S.n=1;S.rows=[];const R=8.314;
+ const P=()=>S.n*R*S.T/(S.V*1e-6*10)/1000; // kPa with V in "cm³×10"
+ return{ctl:[{t:'sel',k:'law',label:'القانون',opts:[['boyle','بويل: درجة الحرارة ثابتة'],['charles','شارل: الضغط ثابت'],['gay','غاي–لوساك: الحجم ثابت']]},{t:'range',k:'V',label:'الحجم',min:20,max:100,step:1,fmt:v=>n0(v*10)+' سم³'},{t:'range',k:'T',label:'درجة الحرارة المطلقة',min:200,max:600,step:5,fmt:v=>n0(v)+' K'},{t:'btn',label:'سجّل القراءة',on:()=>S.rows.push([n0(S.V*10),n0(S.T),n1(S.P),S.law==='boyle'?n0(S.P*S.V*10):S.law==='charles'?n2(S.V*10/S.T):n2(S.P/S.T)])},{t:'btn',label:'امسح الجدول',on:()=>S.rows=[]}],
+ tick(){if(S.law==='charles'){S.V=Math.max(20,Math.min(100,S.T/5))}if(S.law==='gay'){}S.P=S.n*R*S.T/(S.V*10*1e-6)/1000/ (24.6) ;S._k=S.law},
+ draw(c,W,H){sky(c,W,H);const x0=120,y0=120,w=200,h=380,top=y0+h-h*S.V/100;RR(c,x0,y0,w,h,10,'rgba(255,255,255,.06)','#b0bec5',3);c.fillStyle=`rgba(${Math.min(255,S.T/2)},120,${255-S.T/3},.35)`;c.fillRect(x0+3,top,w-6,y0+h-top-3);RR(c,x0+4,top-16,w-8,16,4,'#90a4ae');LN(c,x0+w/2,top-16,x0+w/2,40,'#78909c',8);
+  RR(c,x0+w+20,y0+40,120,70,12,'#000','#2a6f86');TL(c,n0(S.P)+' kPa',x0+w+80,y0+75,{fs:20,col:'#69f0ae'});
+  const pts=S.rows.map(r=>r.map(v=>+v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.')));
+  if(S.law==='boyle')PLOT(c,[500,60,460,460],[0,1000],[0,400],[{pts:pts.map(r=>[r[0],r[2]]),col:'#69f0ae',dots:true}],'الحجم (سم³)','الضغط (كيلوباسكال)',{xd:0,yd:0});
+  else if(S.law==='charles')PLOT(c,[500,60,460,460],[0,600],[0,1000],[{pts:pts.map(r=>[r[1],r[0]]),col:'#ffb74d',dots:true}],'درجة الحرارة (K)','الحجم (سم³)',{xd:0,yd:0});
+  else PLOT(c,[500,60,460,460],[0,600],[0,400],[{pts:pts.map(r=>[r[1],r[2]]),col:'#4fc3f7',dots:true}],'درجة الحرارة (K)','الضغط (كيلوباسكال)',{xd:0,yd:0})},
+ ro:()=>S.law==='boyle'?`<b>بويل:</b> عند ثبوت درجة الحرارة: ض × ح = ثابت · الآن ض × ح = <b>${n0(S.P*S.V*10)}</b><br>غيّر الحجم فقط وسجّل: الضغط يتناسب عكسيًا مع الحجم.`:S.law==='charles'?`<b>شارل:</b> عند ثبوت الضغط: ح ÷ T = ثابت · الآن = <b>${n2(S.V*10/S.T)}</b><br>غيّر درجة الحرارة: الحجم يتناسب طرديًا مع درجة الحرارة المطلقة.`:`<b>غاي–لوساك:</b> عند ثبوت الحجم: ض ÷ T = ثابت · الآن = <b>${n2(S.P/S.T)}</b><br>غيّر درجة الحرارة فقط: الضغط يتناسب طرديًا مع درجة الحرارة المطلقة.`,
+ table:{cols:['الحجم (سم³)','T (K)','الضغط (kPa)','الثابت']}}}},
+zeroth:{title:'القانون الصفري في التحريك الحراري',build(S){S.t=0;S.play=true;const T0=[90,20,50];
+ return{ctl:[{t:'chk',k:'play',label:'تشغيل'},{t:'btn',label:'من جديد',on:()=>S.t=0}],tick(dt){if(S.play)S.t=Math.min(12,S.t+dt)},
+ draw(c,W,H){sky(c,W,H);const k=1-Math.exp(-S.t*.4),Tf=(T0[0]+T0[1]+T0[2])/3;const T=T0.map(v=>v+(Tf-v)*k);const P=[[220,200,'أ'],[780,200,'ب'],[500,420,'جـ']];
+  LN(c,220,200,500,420,'#ffd54f',4,[8,6]);LN(c,780,200,500,420,'#ffd54f',4,[8,6]);P.forEach(([x,y,n],i)=>{const r=(T[i]-20)/70;RR(c,x-80,y-60,160,120,14,`rgb(${80+175*r},${120},${255-200*r})`,'#fff',2);T2(c,n,x,y-20,{fs:26});T2(c,n1(T[i])+' °س',x,y+25,{fs:20})})},
+ ro:()=>'إذا كان الجسم (أ) في اتزان حراري مع الجسم (جـ)، والجسم (ب) في اتزان حراري مع (جـ)، فإن (أ) و(ب) في اتزان حراري أيضًا — لهما درجة الحرارة نفسها.<br>هذا أساس عمل مقياس الحرارة: الجسم (جـ) هو المقياس.'}}},
+firstlaw:{title:'القانون الأول في الديناميكا الحرارية',build(S){S.Q=500;S.W=200;
+ return{ctl:[{t:'range',k:'Q',label:'الحرارة المكتسبة Q',min:-500,max:1000,step:10,fmt:v=>n0(v)+' جول'},{t:'range',k:'W',label:'الشغل الذي يبذله الغاز W',min:-500,max:1000,step:10,fmt:v=>n0(v)+' جول'}],
+ draw(c,W,H){sky(c,W,H);const x0=320,y0=140,w=240,h=320,pos=y0+h*.5-S.W/1000*120;RR(c,x0,y0,w,h,10,'rgba(255,255,255,.06)','#b0bec5',3);c.fillStyle=`rgba(255,112,67,${.25+Math.max(0,Math.min(1,(S.Q-S.W+500)/1500))*.5})`;c.fillRect(x0+3,pos,w-6,y0+h-pos-3);RR(c,x0+4,pos-16,w-8,16,4,'#90a4ae');
+  if(S.Q>0)for(let i=0;i<4;i++)T2(c,'🔥',x0+40+i*55,y0+h+30,{fs:24});AR2(c,x0+w/2,y0+h+80,x0+w/2,y0+h+10,S.Q>=0?'#ff7043':'#4fc3f7',5);T2(c,'Q = '+n0(S.Q)+' جول',x0+w/2+120,y0+h+50,{col:'#ffab91'});
+  AR2(c,x0+w/2,pos-20,x0+w/2,pos-20-Math.sign(S.W||1)*70,'#69f0ae',5);T2(c,'W = '+n0(S.W)+' جول',x0+w/2+120,pos-60,{col:'#b9f6ca'});T2(c,'ΔU = '+n0(S.Q-S.W)+' جول',x0+w/2,y0+h*.75,{fs:24,col:'#ffd54f'})},
+ ro:()=>`<b>ΔU = Q − W</b> = ${n0(S.Q)} − ${n0(S.W)} = <b>${n0(S.Q-S.W)} جول</b><br>الطاقة لا تفنى ولا تُستحدث: الحرارة المكتسبة تزيد الطاقة الداخلية للغاز وتُستخدم في بذل شغل.`}}},
+// ===================================================== الفلك
+eclipse:{title:'أنواع خسوف القمر وكسوف الشمس',build(S){S.mode='lunar';S.off=0;S.dist=1;
+ return{ctl:[{t:'sel',k:'mode',label:'الظاهرة',opts:[['lunar','خسوف القمر'],['solar','كسوف الشمس']]},{t:'range',k:'off',label:'بعد القمر عن خط (الشمس–الأرض)',min:-100,max:100,step:1,fmt:v=>n0(v)},{t:'range',k:'dist',label:'بعد القمر عن الأرض (كسوف)',min:.9,max:1.1,step:.01,fmt:v=>v<1?'قريب (الحضيض)':v>1.04?'بعيد (الأوج)':'متوسط'}],
+ draw(c,W,H){sky(c,W,H,'#030b0f','#07161c');const lunar=S.mode==='lunar';CIR(c,60,310,90,'#ffca28');T2(c,'الشمس',60,430,{fs:14});
+  if(lunar){const ex=520,er=50;CIR(c,ex,310,er,'#2f80c8');T2(c,'الأرض',ex,390,{fs:14});c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.moveTo(ex,310-er);c.lineTo(980,310-12);c.lineTo(980,310+12);c.lineTo(ex,310+er);c.fill();c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.moveTo(ex,310-er);c.lineTo(980,310-130);c.lineTo(980,310+130);c.lineTo(ex,310+er);c.fill();
+   const my=310+S.off*1.4;CIR(c,880,my,14,'#cfd8dc');const d=Math.abs(my-310),type=d<30-14?'خسوف كلي':d<30+14?'خسوف جزئي':d<105+14?'خسوف شبه ظلي':'لا خسوف';S._type=type;T2(c,'ظل',760,310,{fs:12,col:'#fff'});T2(c,'شبه ظل',760,230,{fs:12,col:'#cfd8dc'})}
+  else{const mx=520,mr=16,ex=930,er=60;CIR(c,ex,310,er,'#2f80c8');T2(c,'الأرض',ex,390,{fs:14});const my=310+S.off*1.0;CIR(c,mx,my,mr,'#455a64');const tipL=(S.dist<1.0?1.06:S.dist>1.04?.9:1.0)*(ex-er-mx);c.fillStyle='rgba(0,0,0,.6)';c.beginPath();c.moveTo(mx,my-mr);c.lineTo(mx+tipL,my);c.lineTo(mx,my+mr);c.fill();
+   c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.moveTo(mx,my-mr);c.lineTo(ex,my-110);c.lineTo(ex,my+110);c.lineTo(mx,my+mr);c.fill();const d=Math.abs(my-310);S._type=d>er+110?'لا كسوف':d>er?'كسوف جزئي (شبه الظل فقط)':(S.dist<1.0?'كسوف كلي (ظل القمر يصل الأرض)':S.dist>1.04?'كسوف حلقي (ظل القمر لا يصل الأرض)':'كسوف كلي أو حلقي حسب المسافة')}},
+ ro:()=>`النوع الآن: <b>${S._type||''}</b><br>${S.mode==='lunar'?'يحدث خسوف القمر ليلة البدر حين تكون الأرض بين الشمس والقمر على استقامة واحدة.':'يحدث كسوف الشمس يوم المحاق حين يكون القمر بين الشمس والأرض؛ والحلقي حين يكون القمر بعيدًا فيبدو أصغر من قرص الشمس.'}`}}}
+};
+// ---------- gnomon 3D (shadow stick) ----------
+S3D.gnomon={title:'تحديد الاتجاهات الأربعة من ظل عصا',cam:[6,6,8],build(sc,S){S.h=8;S.day=172;S.play=true;S.lat=32;sc.add(new THREE.AmbientLight(0xffffff,.35));const sun=new THREE.DirectionalLight(0xffffff,2);sc.add(sun);
+ const gr=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.MeshStandardMaterial({color:0xc8b07a}));gr.rotation.x=-Math.PI/2;sc.add(gr);[['ش',0,-1],['ج',0,1],['شر',1,0],['غ',-1,0]].forEach(([t,x,z])=>{const l=lbl(t,'#fff',.55);l.position.set(x*6.6,.3,z*6.6);sc.add(l)});
+ const stick=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,2,12),new THREE.MeshStandardMaterial({color:0x5d4037}));stick.position.y=1;sc.add(stick);const sh=new THREE.Mesh(new THREE.BoxGeometry(1,.01,.1),new THREE.MeshBasicMaterial({color:0x333333}));sc.add(sh);
+ const sb=ball(.35,0xffca28,1);sc.add(sb);const tips=[];const tipG=new THREE.Group();sc.add(tipG);
+ return{ctl:[{t:'range',k:'h',label:'الساعة (التوقيت الشمسي)',min:6,max:18,step:.1,fmt:v=>fx(Math.floor(v),0)+':'+AD(String(Math.round((v%1)*60)).padStart(2,'0'))},{t:'chk',k:'play',label:'تحريك الشمس خلال النهار'},{t:'range',k:'day',label:'اليوم من السنة',min:1,max:365,step:1,fmt:v=>dayName(v)},{t:'btn',label:'امسح علامات الظل',on:()=>{tipG.clear();tips.length=0}}],
+ tick(dt){if(S.play){S.h+=dt*1.2;if(S.h>18){S.h=6;tipG.clear();tips.length=0}}const dec=23.44*Math.sin(2*Math.PI*(S.day-81)/365)*D2R,phi=S.lat*D2R,H=(S.h-12)*15*D2R;
+  const alt=Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H));const az=Math.atan2(-Math.sin(H)*Math.cos(dec),Math.cos(phi)*Math.sin(dec)-Math.sin(phi)*Math.cos(dec)*Math.cos(H));// az from north, east positive
+  S.alt=alt*R2D;const dir=new THREE.Vector3(Math.sin(az)*Math.cos(alt),Math.sin(alt),-Math.cos(az)*Math.cos(alt));sb.position.copy(dir.clone().multiplyScalar(7));sun.position.copy(dir.clone().multiplyScalar(10));sb.visible=alt>0;
+  if(alt>0.02){const L=2/Math.tan(alt);S.len=L;const d=new THREE.Vector3(-dir.x,0,-dir.z).normalize();const Ls=Math.min(L,6);sh.scale.x=Ls;sh.position.set(d.x*Ls/2,.01,d.z*Ls/2);sh.rotation.y=-Math.atan2(d.z,d.x);sh.visible=true;
+   const tk=Math.round(S.h*2);if(!tips.includes(tk)&&L<6){tips.push(tk);const m=ball(.06,0xff5252,1);m.position.set(d.x*L,.03,d.z*L);tipG.add(m)}}else{sh.visible=false;S.len=Infinity}},
+ ro:()=>`ارتفاع الشمس = <b>${fx(Math.max(0,S.alt),1)}°</b> · طول ظل عصا طولها ٢ م = <b>${isFinite(S.len)?fx(S.len,2)+' م':'—'}</b><br>يكون الظل أقصر ما يمكن عند الظهر ويشير نحو <b>الشمال</b>؛ والخط الواصل بين علامتي الظل صباحًا ومساءً يمتد من الغرب إلى الشرق.`}}};
+// ---------- unified overlay ----------
+const X3=document.createElement('div');X3.id='x3d';X3.innerHTML='<div class="card"><div class="hd"><span class="b3"></span><div class="tt"><b></b><small></small></div><button class="bk">رسم الكتاب</button><button class="x">رجوع للصفحة ✕</button></div><div class="body"><div class="vw"><canvas class="g3"></canvas><canvas class="g2"></canvas><div class="bookfig"></div><div class="hint"></div><div class="player"><button data-p="first">⏮ البداية</button><button data-p="prev">السابق</button><button data-p="play" class="pp">▶ تشغيل</button><button data-p="next">التالي</button><select data-p="spd"><option value="1">عادي</option><option value="0.5">بطيء</option><option value="2">سريع</option></select><span class="pc"></span></div></div><div class="side"><div class="ro"></div><div class="pn"></div><div class="tb"></div></div></div></div>';
+document.body.appendChild(X3);let XR=null,XS=null,XC=null,XO=null,XB=null,raf=0,x3T=0,XST=null;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown'].forEach(ev=>X3.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
 X3.querySelector('.x').onclick=close3D;addEventListener('keydown',e=>{if(!X3.classList.contains('on'))return;if(e.key==='Escape')close3D();e.stopImmediatePropagation()},true);
 function close3D(){X3.classList.remove('on');cancelAnimationFrame(raf);if(XO)XO.dispose();XS=XB=XO=null;const ins=X3.querySelector('.inset');ins&&ins.remove()}
-function open3D(h){const def=S3D[h.x3d];if(!def)return;X3.querySelector('.tt b').textContent=def.title;X3.querySelector('.tt small').textContent=h.fig||'';X3.classList.add('on');
- const cv=X3.querySelector('canvas');if(!XR){XR=new THREE.WebGLRenderer({canvas:cv,antialias:true});XR.setPixelRatio(Math.min(2,devicePixelRatio||1))}
- XS=new THREE.Scene();XS.background=new THREE.Color(0x07161c);XC=new THREE.PerspectiveCamera(45,1,.05,200);XC.position.set(...def.cam);XO=new OrbitControls(XC,cv);XO.enableDamping=true;XO.target.set(0,h.x3d==='seasons'?0:(h.x3d==='gas'||h.x3d==='archimedes'?1.5:(h.x3d==='pascal'?1.3:0)),0);
- const S={};XS_=S;XB=def.build(XS,S);if(h.preset)Object.assign(S,h.preset);
+function open3D(h){const key=h.x3d,is3=!!S3D[key]&&!S2D[key],def=is3?S3D[key]:S2D[key];if(!def)return;
+ X3.querySelector('.b3').textContent=is3?'3D':'2D';X3.querySelector('.b3').className='b3 '+(is3?'d3':'d2');X3.querySelector('.tt b').textContent=def.title;X3.querySelector('.tt small').textContent=h.fig||'';X3.classList.add('on');
+ const c3=X3.querySelector('.g3'),c2=X3.querySelector('.g2'),vw=X3.querySelector('.vw');c3.style.display=is3?'block':'none';c2.style.display=is3?'none':'block';X3.querySelector('.hint').textContent=is3?'اسحب للتدوير · عجلة الماوس أو إصبعان للتكبير':'';
+ const bf=X3.querySelector('.bookfig');bf.classList.remove('on');const [bx0,by0,bx1,by1]=h.box;bf.style.backgroundImage=`url(img/p${h.page}.jpg)`;bf.dataset.ar=(bx1-bx0)/(by1-by0);bf._b=h.box;X3.querySelector('.bk').onclick=()=>{bf.classList.toggle('on');layoutBF()};
+ const layoutBF=()=>{const r=vw.getBoundingClientRect(),[a,b,cc,d]=bf._b,bw=cc-a,bh=d-b;const s=Math.min(r.width*.9/bw,r.height*.85/bh);bf.style.width=bw*s+'px';bf.style.height=bh*s+'px';bf.style.backgroundSize=`${PW*s}px ${PH*s}px`;bf.style.backgroundPosition=`${-a*s}px ${-b*s}px`};
+ const S={rows:[]};XST=S;
+ if(is3){if(!XR){XR=new THREE.WebGLRenderer({canvas:c3,antialias:true});XR.setPixelRatio(Math.min(2,devicePixelRatio||1))}XS=new THREE.Scene();XS.background=new THREE.Color(0x07161c);XC=new THREE.PerspectiveCamera(45,1,.05,200);XC.position.set(...def.cam);XO=new OrbitControls(XC,c3);XO.enableDamping=true;
+  XO.target.set(0,key==='gas'||key==='archimedes'?1.5:(key==='pascal'?1.3:(key==='gnomon'?.5:0)),0);XB=def.build(XS,S)}
+ else{XB=def.build(S);const k=c2.getContext('2d');XB._c=k}
+ if(h.preset)Object.assign(S,h.preset);
  const pn=X3.querySelector('.pn');pn.innerHTML='';const sync=[];
- for(const c of XB.ctl){const w=document.createElement('div');w.className='ctl '+c.t;
+ for(const c of XB.ctl||[]){const w=document.createElement('div');w.className='ctl '+c.t;
   if(c.t==='range'){w.innerHTML=`<label><span>${c.label}</span><b></b></label><input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;const i=w.querySelector('input'),b=w.querySelector('b');i.oninput=()=>{S[c.k]=+i.value;b.textContent=c.fmt(S[c.k])};sync.push(()=>{if(document.activeElement!==i)i.value=S[c.k];b.textContent=c.fmt(S[c.k])})}
   if(c.t==='chk'){w.innerHTML=`<label class="ck"><input type="checkbox"><span>${c.label}</span></label>`;const i=w.querySelector('input');i.onchange=()=>S[c.k]=i.checked;sync.push(()=>i.checked=!!S[c.k])}
-  if(c.t==='sel'){w.innerHTML=`<label><span>${c.label}</span></label><select>${c.opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;const i=w.querySelector('select');i.onchange=()=>S[c.k]=i.value;sync.push(()=>i.value=S[c.k])}
+  if(c.t==='sel'){w.innerHTML=`<label><span>${c.label}</span></label><select>${c.opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;const i=w.querySelector('select');i.onchange=()=>{const v=i.value;S[c.k]=v==='true'?true:v==='false'?false:(isNaN(+v)?v:+v)};sync.push(()=>{if(document.activeElement!==i)i.value=String(S[c.k])})}
   if(c.t==='btn'){w.innerHTML=`<button>${c.label}</button>`;w.querySelector('button').onclick=()=>c.on()}
   pn.appendChild(w)}
- if(XB.inset)X3.querySelector('.vw').appendChild(XB.inset);
- const ro=X3.querySelector('.ro'),vw=X3.querySelector('.vw');let roT=0;x3T=performance.now();
+ if(XB.inset)vw.appendChild(XB.inset);
+ // player
+ const pl=X3.querySelector('.player'),pc=pl.querySelector('.pc'),pp=pl.querySelector('.pp');pl.style.display=XB.steps?'flex':'none';S._i=-1;let pt=null;
+ const go=i=>{S._i=Math.max(-1,Math.min(XB.steps-1,i));if(S._i>=0)XB.step(S._i);else{XB.step&&XB.step(-1)}pc.textContent=AD(Math.max(0,S._i+1))+' / '+AD(XB.steps)};
+ const stop=()=>{clearInterval(pt);pt=null;pp.textContent='▶ تشغيل'};
+ pl.querySelector('[data-p=first]').onclick=()=>{stop();go(-1)};pl.querySelector('[data-p=prev]').onclick=()=>{stop();go(S._i-1)};pl.querySelector('[data-p=next]').onclick=()=>{stop();go(S._i+1)};
+ pp.onclick=()=>{if(pt){stop();return}if(S._i>=XB.steps-1)go(-1);pp.textContent='⏸ إيقاف';pt=setInterval(()=>{if(S._i>=XB.steps-1){stop();return}go(S._i+1)},1600/(+pl.querySelector('[data-p=spd]').value))};
+ if(XB.steps){pc.textContent='٠ / '+AD(XB.steps)}
+ // table
+ const tb=X3.querySelector('.tb');const renderTable=()=>{if(!XB.table){tb.innerHTML='';return}const rows=S.rows||[];tb.innerHTML=`<div class="tt2">جدول النتائج</div><table><tr>${XB.table.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.length?rows.map((r,i)=>`<tr class="${i===rows.length-1?'last':''}">${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${XB.table.cols.length}" class="em">لا قراءات بعد</td></tr>`}</table>`};let lastRows='';
+ // pointer for 2D
+ const vpt=e=>{const r=c2.getBoundingClientRect(),s=c2._s||1;return[(e.clientX-r.left-(c2._ox||0))/s,(e.clientY-r.top-(c2._oy||0))/s]};
+ c2.onpointerdown=e=>{if(XB.down&&XB.down.call(XB,...vpt(e),S)){c2.setPointerCapture(e.pointerId)}};c2.onpointermove=e=>{XB.move&&XB.move.call(XB,...vpt(e),S)};c2.onpointerup=e=>{XB.up&&XB.up.call(XB,S)};
+ const ro=X3.querySelector('.ro');let roT=0;x3T=performance.now();
  const loop=t=>{raf=requestAnimationFrame(loop);const dt=Math.min(.1,(t-x3T)/1000);x3T=t;const r=vw.getBoundingClientRect();const w=Math.max(10,r.width|0),hh=Math.max(10,r.height|0);
-  if(cv.width!==Math.round(w*XR.getPixelRatio())||cv.height!==Math.round(hh*XR.getPixelRatio())){XR.setSize(w,hh,false);XC.aspect=w/hh;XC.updateProjectionMatrix()}
-  XB.tick(dt,t/1000);XO.update();XR.render(XS,XC);if(t-roT>150){roT=t;sync.forEach(f=>f());ro.innerHTML=XB.ro()}};raf=requestAnimationFrame(loop)}
+  if(is3){if(c3.width!==Math.round(w*XR.getPixelRatio())||c3.height!==Math.round(hh*XR.getPixelRatio())){XR.setSize(w,hh,false);XC.aspect=w/hh;XC.updateProjectionMatrix()}XB.tick(dt,t/1000);XO.update();XR.render(XS,XC)}
+  else{const dpr=Math.min(2,devicePixelRatio||1);if(c2.width!==Math.round(w*dpr)||c2.height!==Math.round(hh*dpr)){c2.width=w*dpr;c2.height=hh*dpr;c2.style.width=w+'px';c2.style.height=hh+'px'}
+   const VW=1000,VH=620,s=Math.min(w/VW,hh/VH);c2._s=s;c2._ox=(w-VW*s)/2;c2._oy=(hh-VH*s)/2;XB.tick&&XB.tick(dt,S,t/1000);const k=XB._c;k.setTransform(dpr,0,0,dpr,0,0);k.fillStyle='#07161c';k.fillRect(0,0,w,hh);k.setTransform(dpr*s,0,0,dpr*s,dpr*c2._ox,dpr*c2._oy);k.save();k.beginPath();k.rect(0,0,VW,VH);k.clip();XB.draw.call(XB,k,VW,VH,t/1000);k.restore()}
+  if(t-roT>150){roT=t;sync.forEach(f=>f());ro.innerHTML=XB.ro();const sig=JSON.stringify(S.rows||[]);if(sig!==lastRows){lastRows=sig;renderTable()}if(bf.classList.contains('on'))layoutBF()}};
+ renderTable();raf=requestAnimationFrame(loop)}
 
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
